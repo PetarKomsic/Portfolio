@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Kontakt</title>
+</head>
+<body>
+    <header>
+        <nav class="nav-linkovi" aria-label="Glavna navigacija">
+            <a href="index.html">Početna</a>
+            <a href="radovi.html">Radovi</a>
+            <a href="blog.html">Blog</a>
+            <a href="kontakt.html" aria-current="page">Kontakt</a>
+        </nav>
+    </header>
+    <main class="kontakt">
+        <h1>Kontakt</h1>
+        <div class="kontakt-grid">
+            <form class="kontakt-forma">
+                <fieldset aria-describedby="kontakt-obavezna">
+                    <legend>Kontakt forma</legend>
+                    <p id="kontakt-obavezna">Sva polja su obavezna.</p>
+                    <p>
+                        <label for="ime">Ime</label>
+                        <input type="text" id="ime" autocomplete="name" required>
+                    </p>
+                    <p>
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" autocomplete="email" required>
+                    </p>
+                    <p>
+                        <label for="predmet">Predmet</label>
+                        <input type="text" id="predmet" required>
+                    </p>
+                    <p>
+                        <label for="razlog">Razlog javljanja</label>
+                        <input type="text" id="razlog" required>
+                    </p>
+                    <p>
+                        <label for="poruka">Poruka</label>
+                        <textarea id="poruka" rows="5" required></textarea>
+                    </p>
+                    <button type="submit">Pošalji</button>
+                </fieldset>
+            </form>
+            <section class="kontakt-lokacija">
+                <h2>Lokacija fakulteta</h2>
+                <iframe
+                    title="Mapa Prirodno-matematičkog fakulteta u Sarajevu"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=18.3915%2C43.8520%2C18.3975%2C43.8565&amp;layer=mapnik&amp;marker=43.85428%2C18.39453"
+                    width="300"
+                    height="300">
+                </iframe>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>Petar Komšić 2026</p>
+            <a href="https://github.com/PetarKomsic">GitHub</a>
+    </footer>
+</body>
+</html>

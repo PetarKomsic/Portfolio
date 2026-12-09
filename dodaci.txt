@@ -1,0 +1,5 @@
+1. Terminal na Početnoj prikazuje kratko predstavljanje kroz simulirane komande whoami i status.sh.
+2. Sadržaj Bloga ima linkove za skok direktno na pojedinu objavu.
+3. Duži dijelovi objava na Blogu otvaraju se i zatvaraju pomoću elemenata details i summary.
+4. Vremenska linija u objavi o Linuxu prikazuje redoslijed prelaska od Pop!_OS-a do CachyOS-a.
+5. Pojmovnik na stranici Radovi objašnjava tehničke izraze korištene u portfoliju.

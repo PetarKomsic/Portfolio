@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Petar Danas</title>
+    </head>
+    <body class="pocetna">
+        <header>
+            <nav class="nav-linkovi" aria-label="Glavna navigacija">
+                <a href="index.html" aria-current="page">Početna</a>
+                <a href="radovi.html">Radovi</a>
+                <a href="blog.html">Blog</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </header>
+        <main>
+            <section class="uvod">
+                <div>
+                    <h1>Petar Komšić</h1>
+                    <h2>O meni</h2>
+                    <p>Ja sam Petar Komšić. Student sam druge godine kompjuterskih nauka na Prirodno-matematičkom fakultetu u Sarajevu.</p>
+                    <p>Uz fakultet se bavim stvarima koje mogu isprobati na svom računaru. Koristim Linux, postavio sam kućni medijski server i testirao lokalne AI modele. Kroz CTF zadatke učim osnove računarske sigurnosti.</p>
+                    <p>Najviše me zanimaju kibernetička sigurnost i vještačka inteligencija. Volio bih kroz studentske projekte ili praksu steći više iskustva u obje oblasti i vidjeti kojoj se želim više posvetiti.</p>
+                    <a class="uvod-radovi" href="radovi.html">Pogledaj radove</a>
+                </div>
+                <div class="terminal" lang="hr">
+                    <div class="terminal-traka">
+                        <span class="terminal-tocke" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span>petar@cachyos:~</span>
+                    </div>
+                    <pre><code><span class="terminal-komanda">$ whoami</span>
+petar
+
+<span class="terminal-komanda">$ ./status.sh</span>
+[OK] Studij: KN na PMF-u
+[OK] Kućni lab: Online
+[OK] Interesi: Cybersecurity i AI
+
+<span aria-hidden="true">$ <span class="terminal-kursor"></span></span></code></pre>
+                </div>
+
+            </section>
+            <table class="vjestine">
+                <caption>Vještine i alati koje koristim</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Oblast</th>
+                        <th scope="col">Alati</th>
+                        <th scope="col">Primjena</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kućni server</td>
+                        <td>Docker i Jellyfin</td>
+                        <td>Organizacija i reprodukcija medijske biblioteke</td>
+                    </tr>
+                    <tr>
+                        <td>Linux</td>
+                        <td>CachyOS, Niri i iNiR</td>
+                        <td>Svakodnevni rad i podešavanje radnog okruženja</td>
+                    </tr>
+                    <tr>
+                        <td>Lokalni AI</td>
+                        <td>LM Studio</td>
+                        <td>Pokretanje i testiranje jezičkih modela na svom računaru</td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+        <footer>
+            <p>Petar Komšić 2026</p>
+            <a href="https://github.com/PetarKomsic">GitHub</a>
+        </footer>
+
+    </body>
+</html>

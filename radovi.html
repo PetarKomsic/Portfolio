@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Radovi</title>
+</head>
+<body>
+    <header>
+        <nav class="nav-linkovi" aria-label="Glavna navigacija">
+            <a href="index.html">Početna</a>
+            <a href="radovi.html" aria-current="page">Radovi</a>
+            <a href="blog.html">Blog</a>
+            <a href="kontakt.html">Kontakt</a>
+        </nav>
+    </header>
+    <main class="radovi">
+        <h1>Radovi</h1>
+        <div class="radovi-grid">
+            <article>
+                <div class="radovi-opis">
+                    <h2>Lokalni AI eksperimenti i modeli preko API-ja</h2>
+                    <p>Na računaru s 8 GB VRAM-a testirao sam lokalne jezičke modele, OCR, prepoznavanje lica i kloniranje vlastitog glasa. Isprobao sam i modele preko OpenRoutera.</p>
+                    <a class="radovi-link istaknut" href="blog.html#lokalniai">Pročitaj o testiranju AI modela</a>
+                </div>
+                <img src="slike/lokalniai.png" alt="Tamno sučelje s popisom AI modela" width="1893" height="909">
+            </article>
+            <article>
+                <div class="radovi-opis">
+                    <h2>Kućni medija server i *Arr stack</h2>
+                    <p>Postavio sam kućni medijski server s Jellyfinom u Dockeru te povezao Radarr i Sonarr za organizaciju medijske biblioteke.</p>
+                    <p>Snimak ekrana je preuzet sa <a href="https://jellyfin.org/#see-jellyfin-in-action">službene stranice Jellyfin</a> i objavljen pod licencom <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>.</p>
+                    <a class="radovi-link istaknut" href="blog.html#jellyfin">Pročitaj o postavljanju Jellyfina</a>
+                </div>
+                <img src="slike/jellyfin.png" alt="Službeni prikaz reprodukcije filma u Jellyfin web playeru" width="1920" height="1080">
+            </article>
+            <article>
+                <div class="radovi-opis">
+                    <h2>Prelazak na Linux okruženje</h2>
+                    <p>Nakon isprobavanja nekoliko Linux distribucija i radnih okruženja, na glavnom računaru koristim CachyOS s Niri kompozitorom i iNiR shellom.</p>
+                    <a class="radovi-link istaknut" href="blog.html#linux">Pročitaj o prelasku na Linux</a>
+                </div>
+                <img src="slike/linux.png" alt="Linux radna površina s tamnom pozadinom i gornjom trakom" width="1920" height="1080">
+            </article>
+            <article>
+                <div class="radovi-opis">
+                    <h2>Testiranje Android Custom ROM-a</h2>
+                    <p>Nakon otključavanja bootloadera na Redmi Note 10 Pro isprobao sam PixelOS, crDroid i Evolution X kao zamjene za MIUI. Isprobao sam i postmarketOS. Bio je nestabilan, pa sam telefonom upravljao preko SSH-a. Android ROM-ovi su mi omogućili da nastavim koristiti telefon s novijim sigurnosnim zakrpama nakon isteka službene podrške.</p>
+                </div>
+                <img src="slike/custom-rom-dijagram.png" alt="Dijagram prelaska sa MIUI-ja na PixelOS, crDroid, Evolution X i postmarketOS na telefonu Redmi Note 10 Pro" width="1000" height="700">
+            </article>
+            <article>
+                <div class="radovi-opis">
+                    <h2>CTF vježbe i Kali Linux</h2>
+                    <p>Na platformama TryHackMe i pwn.college radio sam CTF zadatke da naučim osnove kibernetičke sigurnosti. U Kali Linuxu i Parrot OS-u koristio sam Wireshark za analizu mrežnog prometa te Hashcat i John the Ripper za vježbe s hashiranim lozinkama.</p>
+                    <p>Snimak ekrana: <a href="https://commons.wikimedia.org/wiki/File:Kali_Linux_2021.2.png">Purpurreiher, Wikimedia Commons</a>, <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL v2 ili novija</a>.</p>
+                </div>
+                <img src="slike/kali-xfce.png" alt="Kali Linux s radnim okruženjem Xfce i otvorenim terminalom" width="1920" height="1080">
+            </article>
+            <article>
+                <div class="radovi-opis">
+                    <h2>Fakultetski projekti</h2>
+                    <p>Za Uvod u vještačku inteligenciju radio sam na optimizaciji dostavnih ruta za distribuciju robe po BiH. Za Baze podataka izradio sam biblioteku u MS Accessu koja vodi evidenciju knjiga, autora i posudbi.</p>
+                </div>
+                <img src="slike/access-forma-autor.png" alt="Forma Autor u dizajnerskom prikazu MS Accessa, s poljima za ime i prezime" width="702" height="504">
+            </article>
+        </div>
+        <section class="pojmovnik">
+            <h2>Pojmovnik</h2>
+            <dl>
+                <div>
+                    <dt>CTF</dt>
+                    <dd>Sigurnosni izazov u kojem tražiš skriveni tekst zvan zastavica.</dd>
+                </div>
+                <div>
+                    <dt>OCR</dt>
+                    <dd>Prepoznavanje teksta na slici ili skeniranom dokumentu kako bi se tekst mogao kopirati, uređivati ili pretraživati.</dd>
+                </div>
+                <div>
+                    <dt>Custom ROM</dt>
+                    <dd>Alternativna verzija Androida koja se može instalirati umjesto fabričkog sistema na podržanom telefonu.</dd>
+                </div>
+                <div>
+                    <dt>HashCat</dt>
+                    <dd>Alat za testiranje sigurnosti lozinki koji provjerava odgovara li hash neke probne lozinke zadanom hashu.</dd>
+                </div>
+                <div>
+                    <dt>Wireshark</dt>
+                    <dd>Alat za snimanje i analizu mrežnog prometa koji prikazuje pojedinačne pakete i protokole koje koriste.</dd>
+                </div>
+                <div>
+                    <dt>Bettercap</dt>
+                    <dd>Alat za testiranje sigurnosti mreža i analizu mrežnog prometa.</dd>
+                </div>
+            </dl>
+        </section>
+    </main>
+    <footer>
+        <p>Petar Komšić 2026</p>
+            <a href="https://github.com/PetarKomsic">GitHub</a>
+    </footer>
+</body>
+</html>
