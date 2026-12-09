@@ -266,6 +266,20 @@ footer a {
     color: var(--tekst);
 }
 
+/* Tipografija unutrašnjih stranica */
+.radovi,
+.blog,
+.kontakt {
+    font-size: clamp(1.1rem, 1.4vw, 1.2rem);
+}
+.radovi h2,
+.blog h2,
+.kontakt h2,
+.kontakt-forma legend {
+    font-size: clamp(1.55rem, 2.1vw, 1.9rem);
+    line-height: 1.2;
+}
+
 /* Radovi */
 .radovi {
     width: calc(100% - 2rem);
@@ -277,7 +291,7 @@ footer a {
 .blog > h1 {
     margin: 0 0 1.5rem;
     font-family: "Doto", Arial, sans-serif;
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
     font-weight: 700;
     line-height: 1;
 }
@@ -306,7 +320,6 @@ footer a {
 .radovi-opis p {
     margin: 0;
     color: var(--priguseni-tekst);
-    font-size: 1.05rem;
     line-height: 1.6;
 }
 .radovi-opis p + p {
@@ -355,6 +368,7 @@ footer a {
 }
 .pojmovnik dl {
     margin: 0;
+    font-size: inherit;
 }
 .pojmovnik dl > div {
     display: grid;
@@ -406,7 +420,6 @@ footer a {
 .kontakt-lokacija h2 {
     margin: 0 0 0.75rem;
     padding: 0;
-    font-size: 1.5rem;
     font-weight: 700;
 }
 .kontakt-forma p {
@@ -444,6 +457,7 @@ footer a {
 .kontakt-forma button {
     border: 0;
     cursor: pointer;
+    font-size: 1rem;
 }
 .kontakt-lokacija iframe {
     display: block;
@@ -463,10 +477,12 @@ footer a {
     margin-bottom: 1.5rem;
     padding: clamp(1rem, 3vw, 2rem);
 }
+.blog-sadrzaj {
+    font-size: inherit;
+}
 .blog-sadrzaj h2,
 .blog > article h2 {
     margin: 0 0 0.5rem;
-    font-size: 1.5rem;
 }
 .blog-sadrzaj ul {
     display: flex;
@@ -512,7 +528,7 @@ footer a {
     color: var(--priguseni-tekst);
 }
 .blog time {
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 .blog details {
     border: 1px solid var(--nav-rub);
@@ -548,7 +564,7 @@ footer a {
 .blog figcaption {
     margin-top: 0.5rem;
     color: var(--priguseni-tekst);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 .vremenska-linija {
     margin: 0 0 1.5rem 0.35rem;
