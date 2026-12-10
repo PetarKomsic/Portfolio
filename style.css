@@ -1,6 +1,4 @@
-/* ===== Osnova ===== */
 * { box-sizing: border-box; }
-
 @font-face {
     font-family: "Doto";
     src: url("Doto/Doto.ttf");
@@ -9,8 +7,6 @@
     font-family: "Space Grotesk";
     src: url("SpaceGrotesk/SpaceGrotesk-Regular.otf");
 }
-
-/* Sve boje stranice su ovdje. Ostatak fajla ih koristi preko var(). */
 :root {
     --pozadina: #000;
     --kartica: #101010;
@@ -20,10 +16,6 @@
     --siva: #b7b7b7;
     --zelena: #86efac;
 }
-
-/* Okvir stranice: zaglavlje, sadržaj i podnožje u tri reda.
-   Srednji red (1fr) uzima sav višak visine, pa podnožje ostaje na dnu.
-   Pozadina: krug boje --rub od 1px, ponovljen svakih 24px. */
 body {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -62,23 +54,18 @@ img {
     height: auto;
     border-radius: 0.75rem;
 }
-
-/* Kartica: zajednički izgled svih okvira na stranici */
 .kartica {
     padding: 1.5rem;
     border: 1px solid var(--rub);
     border-radius: 1.5rem;
     background-color: var(--kartica);
 }
-
-/* ===== Linkovi i dugmad ===== */
 a { color: var(--tekst); }
 a:hover { color: var(--zelena); }
 a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus {
     outline: 2px solid var(--zelena);
     outline-offset: 2px;
 }
-
 .dugme {
     display: inline-flex;
     align-items: center;
@@ -93,17 +80,12 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus 
     cursor: pointer;
 }
 .dugme:hover { background-color: var(--hover); }
-
-/* Dugme koje ima obje klase, .dugme i .glavno, je svijetlo. */
 .dugme.glavno {
     background-color: var(--tekst);
     color: var(--pozadina);
     font-weight: bold;
 }
 .dugme.glavno:hover { background-color: var(--siva); }
-
-/* ===== Zaglavlje i podnožje ===== */
-/* Obje trake idu preko cijele širine ekrana. */
 header, footer {
     padding: 0.5rem;
     background-color: var(--kartica);
@@ -132,8 +114,6 @@ nav a:hover, nav .aktivna {
     color: var(--tekst);
 }
 footer p { margin: 0 1rem 0 0; }
-
-/* ===== Početna ===== */
 .uvod {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -141,8 +121,6 @@ footer p { margin: 0 1rem 0 0; }
     gap: 2rem;
     margin-bottom: 2rem;
 }
-
-/* Terminal */
 .terminal {
     overflow: hidden;
     border: 1px solid var(--rub);
@@ -171,8 +149,6 @@ footer p { margin: 0 1rem 0 0; }
     white-space: pre-wrap;
 }
 .komanda { color: var(--zelena); }
-
-/* Tabela vještina */
 .vjestine {
     width: 100%;
     border: 1px solid var(--rub);
@@ -195,23 +171,16 @@ footer p { margin: 0 1rem 0 0; }
     border-top: 1px dotted var(--rub);
     color: var(--siva);
 }
-/* Prva ćelija u svakom redu je naziv oblasti, pa je istaknuta. */
 .vjestine td:first-child {
     color: var(--tekst);
     font-weight: bold;
 }
-
-/* ===== Radovi ===== */
-/* Galerija: onoliko kolona koliko stane, svaka najmanje 26rem.
-   min(100%, 26rem) znači: 26rem, ali nikad šire od ekrana (telefon). */
 .galerija {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
     gap: 1.5rem;
 }
 .galerija h2 { margin-top: 1rem; }
-
-/* Pojmovnik: dt ide u lijevu kolonu, dd u desnu. */
 .pojmovnik { margin-top: 2rem; }
 .pojmovnik dl {
     display: grid;
@@ -223,8 +192,6 @@ footer p { margin: 0 1rem 0 0; }
     margin: 0 0 0.75rem;
     color: var(--siva);
 }
-
-/* ===== Blog ===== */
 .blog article { margin-top: 1.5rem; }
 .blog ul {
     display: flex;
@@ -244,7 +211,6 @@ summary {
     cursor: pointer;
     font-weight: bold;
 }
-/* Kada je details otvoren, ima atribut open. */
 details[open] summary {
     margin-bottom: 1rem;
     padding-bottom: 0.75rem;
@@ -255,8 +221,6 @@ figcaption {
     color: var(--siva);
     font-size: 0.9rem;
 }
-
-/* Vremenska linija: lijevi rub je linija, ::before crta krug uz svaku stavku. */
 .vremenska-linija {
     padding-left: 1.25rem;
     border-left: 1px solid var(--rub);
@@ -277,8 +241,6 @@ figcaption {
     border-radius: 50%;
     background-color: var(--zelena);
 }
-
-/* ===== Kontakt ===== */
 .kontakt-grid {
     display: grid;
     grid-template-columns: 3fr 2fr;
@@ -311,8 +273,6 @@ iframe {
     border: 1px solid var(--rub);
     border-radius: 0.75rem;
 }
-
-/* ===== Telefon ===== */
 @media (max-width: 700px) {
     .uvod, .kontakt-grid, .pojmovnik dl { grid-template-columns: 1fr; }
     nav a {
