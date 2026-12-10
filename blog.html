@@ -8,83 +8,63 @@
 </head>
 <body>
     <header>
-        <nav class="nav-linkovi" aria-label="Glavna navigacija">
+        <nav>
             <a href="index.html">Početna</a>
             <a href="radovi.html">Radovi</a>
-            <a href="blog.html" aria-current="page">Blog</a>
+            <a href="blog.html" class="aktivna">Blog</a>
             <a href="kontakt.html">Kontakt</a>
         </nav>
     </header>
     <main class="blog">
         <h1>Blog</h1>
-        <nav class="blog-sadrzaj" aria-labelledby="blog-sadrzaj-naslov">
-            <h2 id="blog-sadrzaj-naslov">Sadržaj bloga</h2>
+        <section class="kartica">
+            <h2>Sadržaj bloga</h2>
             <ul>
-                <li><a href="#lokalniai">Lokalni AI eksperimenti</a></li>
-                <li><a href="#jellyfin">Jellyfin server</a></li>
-                <li><a href="#linux">Linux</a></li>
+                <li><a class="dugme" href="#lokalniai">Lokalni AI eksperimenti</a></li>
+                <li><a class="dugme" href="#jellyfin">Jellyfin server</a></li>
+                <li><a class="dugme" href="#linux">Linux</a></li>
             </ul>
-        </nav>
-        <article id="lokalniai">
+        </section>
+
+        <article class="kartica" id="lokalniai">
             <h2>Lokalni AI eksperimenti i modeli preko API-ja</h2>
             <p><time datetime="2026-11-21">21. novembar 2026.</time></p>
             <details>
                 <summary>Kako sam testirao modele</summary>
-                <p>
-                    Na računaru s 8 GB VRAM-a i 16 GB RAM-a testirao sam lokalne
-                    jezičke modele, OCR i prepoznavanje lica. Isprobao sam i
-                    kloniranje vlastitog glasa. Iz uzorka od 10 do 20 sekundi
-                    dobio sam isječak od 5 sekundi, čije je generiranje na
-                    procesoru trajalo oko 5 minuta. Open WebUI pokrenuo sam lokalno u Dockeru i povezao ga s OpenRouterom pomoću API ključa. Modele preko OpenRoutera isprobao sam i u terminalskom alatu OpenCode, a nakratko i u Hermes Agentu.
-                </p>
-                <p>
-                    Jezičke modele pokretao sam uglavnom u LM Studiju.
-                    Isprobavao sam Qwen modele od 4B i 9B parametara, uključujući
-                    Instruct i Coder varijante, kao i Llama 3 8B, Gemmu i
-                    VibeThinker 3B. Najčešće sam koristio kvantizacije Q4_K_M
-                    i Q5_K_M s kontekstom od 8-16K tokena. Mijenjao
-                    sam i temperaturu te postavku koja ograničava ponavljanje
-                    u odgovoru (repetition penalty). <br>
-                    Qwen modeli su se ukupno najbolje pokazali u mojim
-                    testovima, a VibeThinker 3B je dao najbolji rezultat na
-                    jednom logičkom zadatku. Gemma mi je bolje odgovarala za
-                    opći razgovor. Qwythos i Qwable su u jednom testu
-                    ponavljali dijelove odgovora dok nisu popunili kontekst. Najviše su korišteni za pisanje C++ koda, upravljanja Linux sistemom i rješavanja raznih matematičkih problema za predmete Analiza, Statistika, Numeričke Metode i druge. Bili su iznenađujuće dobri za C++ i Linux s obzirom na veličinu modela, performansi grafičke te malog konteksta, ali su najslabiji bili za matematiku što je i očekivano za ovu veličinu modela. Probao sam i posebnu varijantu Qwen 2.5 Math, ali nije dala dovoljno dobre rezultate. <br>
-                    Zasebno sam isprobao Qwen Image, OCR modele i model
-                    za prepoznavanje lica. Model me uspješno prepoznao na
-                    fotografijama snimljenim u različitim uvjetima. Za
-                    kloniranje glasa koristio sam procesor jer u toj
-                    konfiguraciji nisam uspio pokrenuti GPU ubrzanje
-                    na svojoj RX 5500 XT.
-                </p>
-                <p>
-                    Probao sam razne SOTA modele preko API ključa sa OpenRouter-a. Preko Dockera sam namjestio OpenWebUI koji je služio kao OpenAI compatible GUI interface za ovakve modele. Ove sam modele također spojio i sa OpenCode terminalskim programom kao open source zamjena za ChatGPT Codex i Claude Code, te nakratko probao sa Hermes agentom. Preko OpenCode-a sam također probao i lokalne modele, ali zbog malog konteksta često su vraćali OutOfMemory greške jer su sve potrošili na tool calling i thinking. Primarno su testirani Qwen 3.8 Max, DeepSeek V4 Flash i GLM 5.2 kao i MiniMax M3. Pokazali su solidno znanje u C++ programiranju i upravljanje Linux sistemom, ali nisu bili na razini SOTA closed source modela.
-                </p>
-                <img src="slike/lokalniai.png" alt="Tamno sučelje s popisom AI modela" width="1893" height="909" loading="lazy">
+                <p>Na računaru s 8 GB VRAM-a i 16 GB RAM-a testirao sam lokalne jezičke modele, OCR i prepoznavanje lica. Isprobao sam i kloniranje vlastitog glasa. Iz uzorka od 10 do 20 sekundi dobio sam isječak od 5 sekundi, čije je generiranje na procesoru trajalo oko 5 minuta.</p>
+                <p>Jezičke modele pokretao sam uglavnom u LM Studiju. Isprobavao sam Qwen modele od 4B i 9B parametara, uključujući Instruct i Coder varijante, kao i Llama 3 8B, Gemmu i VibeThinker 3B. Najčešće sam koristio kvantizacije Q4_K_M i Q5_K_M s kontekstom od 8-16K tokena. Mijenjao sam i temperaturu te postavku koja ograničava ponavljanje u odgovoru (repetition penalty).</p>
+                <p>Qwen modeli su se ukupno najbolje pokazali u mojim testovima, a VibeThinker 3B je dao najbolji rezultat na jednom logičkom zadatku. Gemma mi je bolje odgovarala za opći razgovor. Qwythos i Qwable su u jednom testu ponavljali dijelove odgovora dok nisu popunili kontekst. Najviše sam ih koristio za pisanje C++ koda, upravljanje Linux sistemom i rješavanje matematičkih zadataka za predmete Analiza, Statistika, Numeričke metode i druge. Bili su iznenađujuće dobri za C++ i Linux s obzirom na veličinu modela, performanse grafičke i mali kontekst, a najslabiji za matematiku, što je i očekivano za ovu veličinu modela. Probao sam i posebnu varijantu Qwen 2.5 Math, ali nije dala dovoljno dobre rezultate.</p>
+                <p>Zasebno sam isprobao Qwen Image, OCR modele i model za prepoznavanje lica. Model me uspješno prepoznao na fotografijama snimljenim u različitim uvjetima. Za kloniranje glasa koristio sam procesor jer u toj konfiguraciji nisam uspio pokrenuti GPU ubrzanje na svojoj RX 5500 XT.</p>
+                <p>Probao sam razne SOTA modele preko API ključa sa OpenRoutera. Preko Dockera sam postavio Open WebUI, koji je služio kao grafičko sučelje kompatibilno s OpenAI API-jem za ovakve modele. Ove modele sam spojio i s terminalskim programom OpenCode, kao open source zamjenom za ChatGPT Codex i Claude Code, te ih nakratko probao s Hermes Agentom. Preko OpenCode-a sam probao i lokalne modele, ali zbog malog konteksta često su vraćali OutOfMemory greške jer su ga sav potrošili na tool calling i thinking. Primarno sam testirao Qwen 3.8 Max, DeepSeek V4 Flash, GLM 5.2 i MiniMax M3. Pokazali su solidno znanje u C++ programiranju i upravljanju Linux sistemom, ali nisu bili na razini SOTA closed source modela.</p>
+                <img src="slike/lokalniai.png" alt="Tamno sučelje s popisom AI modela" width="1893" height="909">
             </details>
         </article>
 
-        <article id="jellyfin">
+        <article class="kartica" id="jellyfin">
             <h2>Kućni medija server i *Arr stack</h2>
             <p><time datetime="2026-11-21">21. novembar 2026.</time></p>
             <details>
                 <summary>Kako sam postavio sve</summary>
-                <p>Napravio sam kućni server za mediju koristeći Jellyfin servir u Dockeru uz Radarr, Sonarr i ostale programe.</p>
-                <p>Jellyfin servis je pokrenut u Dockeru i spojen sa Radarr-om, Sonarr-om, QBitTorrentom i drugim. Na Android TV-u je korištena varijanta Jellyfin aplikacije sa JellySeerr integracijom, te je jednim klikom unaprijed namještena skripta počela tražiti filmove po raznim privatnik tracker-ima, te odmah preuzimala te fajlove i slala ih na QBitTorrent. Nakon preuzimanja su bili raspoređeni po svojim folderima gdje ih je Jellyfin očitao i prikazao na TV aplikaciji</p>
+                <p>Napravio sam kućni medijski server koristeći Jellyfin server u Dockeru uz Radarr, Sonarr i ostale programe.</p>
+                <p>Jellyfin servis je pokrenut u Dockeru i spojen s Radarrom, Sonarrom, qBittorrentom i drugim programima. Na Android TV-u je korištena varijanta Jellyfin aplikacije s Jellyseerr integracijom. Jednim klikom unaprijed namještena skripta počinje tražiti filmove po raznim privatnim trackerima, odmah preuzima te fajlove i šalje ih na qBittorrent. Nakon preuzimanja fajlovi se raspoređuju po svojim folderima, gdje ih Jellyfin očita i prikaže u TV aplikaciji.</p>
                 <figure>
-                    <img src="slike/jellyfin.png" alt="Službeni prikaz reprodukcije filma u Jellyfin web playeru" width="1920" height="1080" loading="lazy">
+                    <img src="slike/jellyfin.png" alt="Službeni prikaz reprodukcije filma u Jellyfin web playeru" width="1920" height="1080">
                     <figcaption>Snimak ekrana je preuzet sa <a href="https://jellyfin.org/#see-jellyfin-in-action">službene stranice Jellyfin</a> i objavljen pod licencom <a href="https://creativecommons.org/licenses/by-nd/4.0/">CC BY-ND 4.0</a>.</figcaption>
                 </figure>
             </details>
         </article>
 
-        <article id="linux">
+        <article class="kartica" id="linux">
             <h2>Prelazak na Linux okruženje</h2>
             <p><time datetime="2026-11-21">21. novembar 2026.</time></p>
             <details>
                 <summary>Kako sam prešao na Linux</summary>
-                <p>Na glavnom računalu koristim CachyOS s Niri kompozitorom i iNiR shellom. Do ovog setup-a sam došao isprobavanjem raznih Linux distribucija i radnih okruženja.</p>
-                <p>Skoro čitav život sam bio Windows korisnik. Od prvog računala koje je imalo Windows XP sve do Windows 11. Znao sam za Linux od osnovne škole, ali tada nisam znao toliko još o računalima da ga probam. Prvobitno sam pokretao Linux pomoću virtuelne mašine. Nakon što sam primjetio da mi je laptop, na kojem je došla Windows 11-ka, stvarno usporio, odlučio sam njega iskoristiti za testiranje. Prvi Linux distro koji sam probao bio je PopOS!, na preporuku AI-a, Reddita i ostalih PC foruma. Tu sam naišao na prvi problem, nedostatak drivera. Moja integrisana WiFi/Bluetooth kartica je koristila MediaTek proprietary drivere koji nisu postojali za Linux službeno. Nakon par pokušaja popravke sam odlučio kupiti USB WiFi adapter koji je bio podržan na Linuxu, te prešao na ZorinOS nakon što mi je dosadio PopOS!. Zorin je bio još bolje iskustvo, ali nisam ni njega dugo koristio. Prema preporukama odlučio sam probati Fedora Linux uz KDE Plasmu desktop okruženje. Fedoru sam koristio par mjeseci dok nisam na društvenim mrežama naišao na razna uređenja Linux sistema sa gotovim temama i svemu, nazvani riceovi. Ti riceovi su bili napravljeni za novije okruženje zvano Hyprland compositor bazirano na Wayland protokolu. Taj compositor je bio dosta eksperimentalan, ali je baš fino izgledao te sam ga htio probati. Tada sam saznao za Arch Linux distro koji nije imao skoro nikakvo uređenje, te je korisnicima omogućio da sami urede sistem. Tada sam instalirao Arch i probao ta Hyprland uređenja. Taj mi se sistem najviše svidio, pa sam odlučio ga probati na mom glavnom PCu koji je dosta jači. Tada sam se odlučio za dual boot opciju, jer još nisam bio spreman za puni prelazak na Linux. Ostavio sam jedan čitav HDD i na njega instalirao Arch Linux sa Hyprlandom također, specifično uz custom shell pod imenom Caelestia Shell. Primjetio sam dosta brži sistem, bolju produktivnost, ali veću nestabilnost. Kako sam shvatio da se skoro nikako više ne vraćam na Windows, odlučio sam prebaciti Linux na SSD i koristiti ga kao main sistem. Instalirao sam CachyOS, poboljšana i ubrzana verzija bazirana na Arch sistemu, prešao sa Hyprland compositora na dosta stabilniji Niri, te na njega instalirao iNiR custom shell koji koristim i danas. Prelazak na Linux je znatno ubrzao moj napredak i moje znanje računala, sistema, programiranja i slično. </p>
+                <p>Na glavnom računaru koristim CachyOS s Niri kompozitorom i iNiR shellom. Do ovog setupa sam došao isprobavanjem raznih Linux distribucija i radnih okruženja.</p>
+                <p>Skoro čitav život sam bio Windows korisnik, od prvog računara s Windowsom XP sve do Windowsa 11. Za Linux sam znao od osnovne škole, ali tada nisam dovoljno znao o računarima da ga probam. Prvo sam Linux pokretao u virtuelnoj mašini. Kada sam primijetio da mi je laptop, koji je došao s Windowsom 11, stvarno usporio, odlučio sam njega iskoristiti za testiranje.</p>
+                <p>Prvi Linux distro koji sam probao bio je Pop!_OS, na preporuku AI-a, Reddita i drugih PC foruma. Tu sam naišao na prvi problem, nedostatak drivera. Moja integrisana WiFi/Bluetooth kartica koristila je MediaTek proprietary drivere koji službeno nisu postojali za Linux. Nakon par pokušaja popravke kupio sam USB WiFi adapter podržan na Linuxu i prešao na Zorin OS, jer mi je Pop!_OS dosadio. Zorin je bio još bolje iskustvo, ali ni njega nisam dugo koristio.</p>
+                <p>Prema preporukama sam probao Fedoru uz KDE Plasma desktop okruženje. Koristio sam je par mjeseci, dok nisam na društvenim mrežama naišao na uređene Linux sisteme s gotovim temama, takozvane riceove. Bili su napravljeni za Hyprland, noviji compositor zasnovan na Wayland protokolu. Bio je dosta eksperimentalan, ali je lijepo izgledao i htio sam ga probati. Tada sam saznao za Arch Linux, distro koji dolazi skoro bez ikakvog uređenja i korisniku prepušta da sam uredi sistem. Instalirao sam Arch i probao ta Hyprland uređenja.</p>
+                <p>Taj sistem mi se najviše svidio, pa sam ga htio probati na glavnom, dosta jačem računaru. Odlučio sam se za dual boot, jer još nisam bio spreman potpuno preći na Linux. Na zaseban HDD instalirao sam Arch Linux s Hyprlandom i Caelestia Shellom. Sistem je bio dosta brži i produktivniji, ali i nestabilniji. Kada sam shvatio da se na Windows skoro više ne vraćam, prebacio sam Linux na SSD i počeo ga koristiti kao glavni sistem. Instalirao sam CachyOS, poboljšanu i ubrzanu verziju zasnovanu na Archu, prešao s Hyprlanda na stabilniji Niri i na njega instalirao iNiR shell koji koristim i danas.</p>
+                <p>Prelazak na Linux znatno je ubrzao moj napredak i znanje o računarima, sistemima i programiranju.</p>
             </details>
 
             <h3>Moj put do CachyOS-a</h3>
@@ -95,18 +75,20 @@
                 <li><strong>Arch Linux</strong> – Prešao sam na Arch da isprobam Hyprland i detaljnije uredim radno okruženje.</li>
                 <li><strong>CachyOS</strong> – Prešao sam na CachyOS i zamijenio Hyprland stabilnijim Niri kompozitorom.</li>
             </ol>
+
             <h3>Provjera Linux sistema iz terminala</h3>
             <p>Prva komanda prikazuje podatke o sistemu, druga diskove i particije, a treća koliko prostora ima na montiranim datotečnim sistemima.</p>
             <div class="terminal">
-                <pre><code>$ hostnamectl
-$ lsblk
-$ df -h</code></pre>
+<pre><span class="komanda">$ hostnamectl</span>
+<span class="komanda">$ lsblk</span>
+<span class="komanda">$ df -h</span></pre>
             </div>
         </article>
     </main>
     <footer>
         <p>Petar Komšić 2026</p>
-            <a href="https://github.com/PetarKomsic">GitHub</a>
+        <a class="dugme" href="https://github.com/PetarKomsic">GitHub</a>
+        <a class="dugme" href="kontakt.html">Kontakt</a>
     </footer>
 </body>
 </html>

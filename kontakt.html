@@ -8,27 +8,27 @@
 </head>
 <body>
     <header>
-        <nav class="nav-linkovi" aria-label="Glavna navigacija">
+        <nav>
             <a href="index.html">Početna</a>
             <a href="radovi.html">Radovi</a>
             <a href="blog.html">Blog</a>
-            <a href="kontakt.html" aria-current="page">Kontakt</a>
+            <a href="kontakt.html" class="aktivna">Kontakt</a>
         </nav>
     </header>
-    <main class="kontakt">
+    <main>
         <h1>Kontakt</h1>
         <div class="kontakt-grid">
-            <form class="kontakt-forma">
-                <fieldset aria-describedby="kontakt-obavezna">
+            <form class="kartica">
+                <fieldset>
                     <legend>Kontakt forma</legend>
-                    <p id="kontakt-obavezna">Sva polja su obavezna.</p>
+                    <p>Sva polja su obavezna.</p>
                     <p>
                         <label for="ime">Ime</label>
-                        <input type="text" id="ime" autocomplete="name" required>
+                        <input type="text" id="ime" required>
                     </p>
                     <p>
                         <label for="email">E-mail</label>
-                        <input type="email" id="email" autocomplete="email" required>
+                        <input type="email" id="email" required>
                     </p>
                     <p>
                         <label for="predmet">Predmet</label>
@@ -36,29 +36,34 @@
                     </p>
                     <p>
                         <label for="razlog">Razlog javljanja</label>
-                        <input type="text" id="razlog" required>
+                        <select id="razlog" required>
+                            <option value="">Odaberi razlog</option>
+                            <option>Saradnja na projektu</option>
+                            <option>Praksa ili posao</option>
+                            <option>Pitanje o radovima</option>
+                            <option>Nešto drugo</option>
+                        </select>
                     </p>
                     <p>
                         <label for="poruka">Poruka</label>
                         <textarea id="poruka" rows="5" required></textarea>
                     </p>
-                    <button type="submit">Pošalji</button>
+                    <button type="submit" class="dugme glavno">Pošalji</button>
                 </fieldset>
             </form>
-            <section class="kontakt-lokacija">
+            <section class="kartica">
                 <h2>Lokacija fakulteta</h2>
                 <iframe
                     title="Mapa Prirodno-matematičkog fakulteta u Sarajevu"
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=18.3915%2C43.8520%2C18.3975%2C43.8565&amp;layer=mapnik&amp;marker=43.85428%2C18.39453"
-                    width="300"
-                    height="300">
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=18.3915%2C43.8520%2C18.3975%2C43.8565&amp;layer=mapnik&amp;marker=43.85428%2C18.39453">
                 </iframe>
             </section>
         </div>
     </main>
     <footer>
         <p>Petar Komšić 2026</p>
-            <a href="https://github.com/PetarKomsic">GitHub</a>
+        <a class="dugme" href="https://github.com/PetarKomsic">GitHub</a>
+        <a class="dugme" href="kontakt.html">Kontakt</a>
     </footer>
 </body>
 </html>
