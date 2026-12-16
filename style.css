@@ -195,6 +195,10 @@ nav .aktivna { border-bottom: 2px solid var(--jantarna); color: var(--tekst); }
 /* Uspravni snimak telefona se ne reže, nego stane cijeli */
 .karta.telefon img { object-fit: contain; }
 
+/* Slika je link na samu sebe: klik je otvara u punoj veličini */
+.slika { display: block; }
+.slika:hover { opacity: 0.8; }
+
 /* ===== Tabela ===== */
 table { border-collapse: collapse; background-color: var(--kartica); }
 caption {
