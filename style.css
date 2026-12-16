@@ -281,6 +281,6 @@ footer nav { justify-content: center; }
     header { justify-content: center; padding: 0.5rem; }
     nav a { padding: 0 0.5rem; }
     /* Uža slova i prelom dugih riječi, da tabela s tri kolone stane na ekran */
-    table { font-size: 0.85rem; }
-    th, td { padding: 0.5rem 0.35rem; overflow-wrap: anywhere; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.4rem 0.25rem; overflow-wrap: break-word; }
 }
