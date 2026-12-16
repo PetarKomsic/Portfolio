@@ -176,10 +176,10 @@ nav .aktivna { border-bottom: 2px solid var(--jantarna); color: var(--tekst); }
 }
 .vjestine h3 { font-size: 1.05rem; }
 
-/* ===== Galerija radova: mreža koja se sama prelama; kartica je široka najmanje 60rem pa su slike velike ===== */
+/* ===== Galerija radova: mreža koja se sama prelama; kartica je široka najmanje 30rem ===== */
 .galerija {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 60rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
     gap: 1.5rem;
 }
 .karta {
@@ -192,11 +192,8 @@ nav .aktivna { border-bottom: 2px solid var(--jantarna); color: var(--tekst); }
 .karta:hover { border-color: var(--jantarna); transform: translateY(-0.3rem); }
 .karta img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .karta .dugme { align-self: flex-start; margin-top: auto; }
-/* Kartica s uspravnim snimkom telefona: slika desno preko svih redova, naslov i tekst u sredini lijevo */
-.karta.telefon { display: grid; grid-template-columns: 1fr 20rem; grid-template-rows: 1fr auto auto 1fr; column-gap: 2rem; }
-.karta.telefon img { grid-column: 2; grid-row: 1 / 5; aspect-ratio: auto; }
-.karta.telefon h2 { grid-row: 2; }
-.karta.telefon p { grid-row: 3; }
+/* Uspravni snimak telefona se ne reže, nego stane cijeli */
+.karta.telefon img { object-fit: contain; }
 
 /* ===== Tabela ===== */
 table { border-collapse: collapse; background-color: var(--kartica); }
@@ -274,9 +271,6 @@ footer nav { justify-content: center; }
 
 /* ===== Telefon ===== */
 @media (max-width: 700px) {
-    .karta.telefon { grid-template-columns: 1fr; grid-template-rows: none; }
-    .karta.telefon img, .karta.telefon h2, .karta.telefon p { grid-column: auto; grid-row: auto; }
-    .karta.telefon img { max-width: 20rem; }
     .uvod, .dno, .kontakt, dl { grid-template-columns: 1fr; }
     .vjestine li { grid-template-columns: 2rem 6rem 1fr; }
     dd { border-top: 0; padding-top: 0; }
