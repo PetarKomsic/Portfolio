@@ -1,19 +1,23 @@
 /* ===== Osnova ===== */
 * { box-sizing: border-box; }
 
+/* Doto se koristi samo za logo, pa fajl sadrži samo znakove P, K i tačku */
 @font-face {
     font-family: "Doto";
-    src: url("Doto/Doto.ttf");
+    src: url("Doto/Doto.woff2");
     font-weight: 100 900;
+    font-display: swap;
 }
 @font-face {
     font-family: "Chakra Petch";
-    src: url("ChakraPetch/ChakraPetch-Bold.ttf");
+    src: url("ChakraPetch/ChakraPetch-Bold.woff2");
     font-weight: 700;
+    font-display: swap;
 }
 @font-face {
     font-family: "Space Grotesk";
-    src: url("SpaceGrotesk/SpaceGrotesk-Regular.otf");
+    src: url("SpaceGrotesk/SpaceGrotesk-Regular.woff2");
+    font-display: swap;
 }
 
 /* ===== Boje ===== */
@@ -47,10 +51,10 @@ body {
 main { width: min(90%, 72rem); margin: 3rem auto 4rem; }
 h1, h2, h3 { margin: 0 0 1rem; line-height: 1.1; }
 h1, .naslov { font-family: "Chakra Petch", sans-serif; }
-h1 { font-size: clamp(3rem, 9vw, 6rem); }
+h1 { font-size: 6rem; }
 h2 { font-size: 1.6rem; }
 h3, caption { font-size: 1.3rem; }
-.naslov { font-size: clamp(2.3rem, 6vw, 3.5rem); }
+.naslov { font-size: 3.5rem; }
 .uvodni-tekst { max-width: 45rem; }
 a { color: var(--tekst); }
 img {
@@ -74,8 +78,8 @@ a:hover, nav a:hover, summary:hover, .logo span, .komanda, .kursor, .objava time
 .dugme, .terminal, time, dt, legend, thead th { font-family: monospace; }
 /* Sitna slova */
 .objave time { font-size: 0.85rem; }
-/* Okvir fokusa za tastaturu */
-:focus-visible { outline: 2px solid var(--jantarna); outline-offset: 3px; }
+/* Vidljiv okvir fokusa (tastatura i klik) */
+:focus { outline: 2px solid var(--jantarna); outline-offset: 3px; }
 /* Tanak rub i blago zaobljeni uglovi */
 .karta, .objava, .mapa, fieldset, .terminal, details, input, select, textarea, iframe {
     border: 1px solid var(--rub);
@@ -230,7 +234,7 @@ dt, dd { padding: 0.75rem 0; border-top: 1px solid var(--rub); }
     padding: 1rem 0.75rem;
     text-decoration: none;
 }
-.objave a:hover, .objave a:focus-visible { background-color: var(--jantarna); color: var(--pozadina); }
+.objave a:hover, .objave a:focus { background-color: var(--jantarna); color: var(--pozadina); }
 .objave span { font-size: 1.2rem; }
 /* Datum je u svom redu, ispod naslova */
 .objave time { display: block; }
@@ -276,6 +280,8 @@ footer nav { justify-content: center; }
 /* ===== Telefon ===== */
 @media (max-width: 700px) {
     .uvod, .dno, .kontakt, dl { grid-template-columns: 1fr; }
+    h1 { font-size: 3rem; }
+    .naslov { font-size: 2.3rem; }
     .vjestine li { grid-template-columns: 2rem 6rem 1fr; }
     dd { border-top: 0; padding-top: 0; }
     header { justify-content: center; padding: 0.5rem; }
@@ -283,4 +289,12 @@ footer nav { justify-content: center; }
     /* Uža slova i prelom dugih riječi, da tabela s tri kolone stane na ekran */
     table { font-size: 0.8rem; }
     th, td { padding: 0.4rem 0.25rem; overflow-wrap: break-word; }
+}
+
+/* ===== Manje animacija: za one koji su u sistemu isključili pokrete ===== */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .kursor { animation: none; }
+    .karta { transition: none; }
+    .karta:hover { transform: none; }
 }

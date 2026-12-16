@@ -37,7 +37,7 @@
                 <p>Na mobitelu i laptopu sam pokrenuo i pet-šest edge AI modela, odnosno malih modela napravljenih za rad na slabijem hardveru.</p>
                 <p>Zasebno sam isprobao Qwen Image, OCR modele i model za prepoznavanje lica. Model me uspješno prepoznao na fotografijama snimljenim u različitim uvjetima. Za kloniranje glasa koristio sam procesor jer u toj konfiguraciji nisam uspio pokrenuti GPU ubrzanje na svojoj RX 5500 XT.</p>
                 <p>Probao sam razne SOTA modele preko API ključa sa OpenRoutera. Preko Dockera sam postavio Open WebUI, koji je služio kao grafičko sučelje kompatibilno s OpenAI API-jem za ovakve modele. Ove modele sam spojio i s terminalskim programom OpenCode, kao open source zamjenom za ChatGPT Codex i Claude Code, te ih nakratko probao s Hermes Agentom. Preko OpenCode-a sam probao i lokalne modele, ali zbog malog konteksta često su vraćali OutOfMemory greške jer su ga sav potrošili na tool calling i thinking. Primarno sam testirao Qwen 3.8 Max, DeepSeek V4 Flash, GLM 5.2 i MiniMax M3. Pokazali su solidno znanje u C++ programiranju i upravljanju Linux sistemom, ali nisu bili na razini SOTA closed source modela.</p>
-                <a class="slika" href="slike/lm-studio.png"><img src="slike/lm-studio.png" alt="LM Studio s lokalnim modelom koji odgovara na zadatak o dva vrča od tri i pet litara" width="1920" height="1080" loading="lazy"></a>
+                <a class="slika" href="slike/lm-studio.webp"><img src="slike/lm-studio.webp" alt="LM Studio s lokalnim modelom koji odgovara na zadatak o dva vrča od tri i pet litara" width="1920" height="1080" loading="lazy"></a>
             </details>
         </article>
 
@@ -48,7 +48,7 @@
             <details>
                 <summary>Pročitaj kako sam postavio sve</summary>
                 <p>Jellyfin servis je pokrenut u Dockeru i spojen s Radarrom, Sonarrom, qBittorrentom i drugim programima. Na Android TV-u je korištena varijanta Jellyfin aplikacije s Jellyseerr integracijom. Jednim klikom unaprijed namještena skripta počinje tražiti filmove po raznim privatnim trackerima, odmah preuzima te fajlove i šalje ih na qBittorrent. Nakon preuzimanja fajlovi se raspoređuju po svojim folderima, gdje ih Jellyfin očita i prikaže u TV aplikaciji.</p>
-                <a class="slika" href="slike/jellyfin-dashboard.png"><img src="slike/jellyfin-dashboard.png" alt="Administratorska ploča mog Jellyfin servera s informacijama o serveru, uređajima i putanjama" width="1920" height="1080" loading="lazy"></a>
+                <a class="slika" href="slike/jellyfin-dashboard.webp"><img src="slike/jellyfin-dashboard.webp" alt="Administratorska ploča mog Jellyfin servera s informacijama o serveru, uređajima i putanjama" width="1920" height="1080" loading="lazy"></a>
             </details>
         </article>
 
