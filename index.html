@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Petar Komšić, student druge godine kompjuterskih nauka na PMF-u u Sarajevu. Portfolio: Linux, kućni server, lokalni AI i kibernetička sigurnost.">
     <link rel="stylesheet" href="style.css">
-    <title>Petar Danas</title>
+    <title>Početna | Petar Komšić</title>
 </head>
 <body>
     <header>
-        <nav>
-            <a href="index.html" class="aktivna">Početna</a>
+        <a class="logo" href="index.html">PK<span>.</span></a>
+        <nav aria-label="Glavna navigacija">
+            <a href="index.html" class="aktivna" aria-current="page">Početna</a>
             <a href="radovi.html">Radovi</a>
             <a href="blog.html">Blog</a>
             <a href="kontakt.html">Kontakt</a>
         </nav>
     </header>
-    <main>
-        <section class="kartica uvod">
+    <main id="sadrzaj">
+        <section class="uvod">
             <div>
                 <h1>Petar Komšić</h1>
                 <h2>O meni danas</h2>
@@ -25,57 +27,90 @@
                 <p>Najviše me zanimaju kibernetička sigurnost i vještačka inteligencija. Volio bih kroz studentske projekte ili praksu steći više iskustva u obje oblasti i vidjeti kojoj se želim više posvetiti.</p>
                 <a class="dugme glavno" href="radovi.html">Pogledaj radove</a>
             </div>
-            <div class="terminal">
-                <div class="terminal-traka">
-                    <span class="tocka"></span>
-                    <span class="tocka"></span>
-                    <span class="tocka"></span>
-                    <span>petar@cachyos:~</span>
-                </div>
+                <div class="terminal">
+                    <div class="terminal-traka">
+                        <span class="tocka"></span>
+                        <span class="tocka"></span>
+                        <span class="tocka"></span>
+                        <span>0xblue@cachyos:~</span>
+                    </div>
 <pre><span class="komanda">$ whoami</span>
-petar
+0xblue
 
 <span class="komanda">$ ./status.sh</span>
-[OK] Studij: KN na PMF-u
-[OK] Kućni lab: Online
-[OK] Interesi: Cybersecurity i AI
+<span class="komanda">[OK]</span> Studij: KN na PMF-u
+<span class="komanda">[OK]</span> Kućni lab: online
+<span class="komanda">[OK]</span> Lokacija: Sarajevo
 
-<span class="komanda">$ █</span></pre>
-            </div>
+<span class="komanda">$</span> <span class="kursor">█</span></pre>
+                </div>
         </section>
 
-        <table class="vjestine">
-            <caption>Vještine i alati koje koristim</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Oblast</th>
-                    <th scope="col">Alati</th>
-                    <th scope="col">Primjena</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Kućni server</td>
-                    <td>Docker i Jellyfin</td>
-                    <td>Organizacija i reprodukcija medijske biblioteke</td>
-                </tr>
-                <tr>
-                    <td>Linux</td>
-                    <td>CachyOS, Niri i iNiR</td>
-                    <td>Svakodnevni rad i podešavanje radnog okruženja</td>
-                </tr>
-                <tr>
-                    <td>Lokalni AI</td>
-                    <td>LM Studio</td>
-                    <td>Pokretanje i testiranje jezičkih modela na svom računaru</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="sekcija dno">
+            <section>
+                <h2>Vještine</h2>
+                <ul class="vjestine">
+                    <li>
+                        <img src="slike/ikone/linux.svg" alt="Pikselirani pingvin">
+                        <h3>Linux</h3>
+                        <p>Svakodnevni sistem, CachyOS</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/docker.svg" alt="Brod koji nosi kontejnere">
+                        <h3>Docker</h3>
+                        <p>Kućni server u kontejnerima</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/python.svg" alt="Zelena zmija">
+                        <h3>Python</h3>
+                        <p>Skripte i rute dostave</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/cpp.svg" alt="Slovo C s dva plusa">
+                        <h3>C++</h3>
+                        <p>Hash Cracker</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/access.svg" alt="Crveni valjak baze podataka">
+                        <h3>MS Access</h3>
+                        <p>Baza za biblioteku</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/html.svg" alt="Prozor preglednika sa znakovima koda">
+                        <h3>HTML i CSS</h3>
+                        <p>Ovaj portfolio</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/wireshark.svg" alt="Peraje ajkule iznad talasa">
+                        <h3>Wireshark</h3>
+                        <p>Praćenje mrežnog saobraćaja</p>
+                    </li>
+                    <li>
+                        <img src="slike/ikone/lmstudio.svg" alt="Čip sa zelenim jezgrom">
+                        <h3>LM Studio</h3>
+                        <p>Lokalni AI modeli</p>
+                    </li>
+                </ul>
+            </section>
+            <section>
+                <h2>Najnovije objave</h2>
+                <ul class="objave">
+                    <li><a href="blog.html#lokalniai"><span>Lokalni AI eksperimenti i modeli preko API-ja</span> <time datetime="2026-11-21">21. 11. 2026.</time></a></li>
+                    <li><a href="blog.html#jellyfin"><span>Kućni medijski server i *Arr stack</span> <time datetime="2026-11-21">21. 11. 2026.</time></a></li>
+                    <li><a href="blog.html#linux"><span>Prelazak na Linux okruženje</span> <time datetime="2026-11-21">21. 11. 2026.</time></a></li>
+                </ul>
+            </section>
+        </div>
     </main>
     <footer>
-        <p>Petar Komšić 2026</p>
-        <a class="dugme" href="https://github.com/PetarKomsic">GitHub</a>
-        <a class="dugme" href="kontakt.html">Kontakt</a>
+        <nav aria-label="Navigacija u podnožju">
+            <a href="index.html">Početna</a>
+            <a href="radovi.html">Radovi</a>
+            <a href="blog.html">Blog</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="https://github.com/PetarKomsic">GitHub</a>
+        </nav>
+        <p>2026.</p>
     </footer>
 </body>
 </html>

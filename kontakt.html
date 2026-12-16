@@ -3,40 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kontakt forma i lokacija Prirodno-matematičkog fakulteta u Sarajevu, gdje studira Petar Komšić.">
     <link rel="stylesheet" href="style.css">
-    <title>Kontakt</title>
+    <title>Kontakt | Petar Komšić</title>
 </head>
 <body>
     <header>
-        <nav>
+        <a class="logo" href="index.html">PK<span>.</span></a>
+        <nav aria-label="Glavna navigacija">
             <a href="index.html">Početna</a>
             <a href="radovi.html">Radovi</a>
             <a href="blog.html">Blog</a>
-            <a href="kontakt.html" class="aktivna">Kontakt</a>
+            <a href="kontakt.html" class="aktivna" aria-current="page">Kontakt</a>
         </nav>
     </header>
-    <main>
+    <main id="sadrzaj">
         <h1>Kontakt</h1>
-        <div class="kontakt-grid">
-            <form class="kartica">
+        <p class="uvodni-tekst">Ako imaš pitanje o nekom projektu, ideju za saradnju ili praksu, javi se preko forme ili mi se obrati na <a href="https://github.com/PetarKomsic">GitHubu</a>. Forma je demonstracijska: browser provjerava polja, ali se poruka nigdje ne šalje. Sva polja su obavezna.</p>
+        <div class="kontakt">
+            <form>
                 <fieldset>
-                    <legend>Kontakt forma</legend>
-                    <p>Sva polja su obavezna.</p>
+                    <legend>Tvoji podaci</legend>
                     <p>
                         <label for="ime">Ime</label>
-                        <input type="text" id="ime" required>
+                        <input type="text" id="ime" name="ime" autocomplete="name" required>
                     </p>
                     <p>
                         <label for="email">E-mail</label>
-                        <input type="email" id="email" required>
+                        <input type="email" id="email" name="email" autocomplete="email" required>
                     </p>
+                </fieldset>
+                <fieldset>
+                    <legend>Tvoja poruka</legend>
                     <p>
                         <label for="predmet">Predmet</label>
-                        <input type="text" id="predmet" required>
+                        <input type="text" id="predmet" name="predmet" required>
                     </p>
                     <p>
                         <label for="razlog">Razlog javljanja</label>
-                        <select id="razlog" required>
+                        <select id="razlog" name="razlog" required>
                             <option value="">Odaberi razlog</option>
                             <option>Saradnja na projektu</option>
                             <option>Praksa ili posao</option>
@@ -45,14 +50,15 @@
                         </select>
                     </p>
                     <p>
-                        <label for="poruka">Poruka</label>
-                        <textarea id="poruka" rows="5" required></textarea>
+                        <label for="poruka">Poruka (najmanje 10 znakova)</label>
+                        <textarea id="poruka" name="poruka" rows="5" minlength="10" required></textarea>
                     </p>
-                    <button type="submit" class="dugme glavno">Pošalji</button>
                 </fieldset>
+                <button type="submit" class="dugme glavno">Pošalji</button>
             </form>
-            <section class="kartica">
+            <section class="mapa">
                 <h2>Lokacija fakulteta</h2>
+                <p>Prirodno-matematički fakultet Univerziteta u Sarajevu, Zmaja od Bosne 33–35.</p>
                 <iframe
                     title="Mapa Prirodno-matematičkog fakulteta u Sarajevu"
                     src="https://www.openstreetmap.org/export/embed.html?bbox=18.3915%2C43.8520%2C18.3975%2C43.8565&amp;layer=mapnik&amp;marker=43.85428%2C18.39453">
@@ -61,9 +67,14 @@
         </div>
     </main>
     <footer>
-        <p>Petar Komšić 2026</p>
-        <a class="dugme" href="https://github.com/PetarKomsic">GitHub</a>
-        <a class="dugme" href="kontakt.html">Kontakt</a>
+        <nav aria-label="Navigacija u podnožju">
+            <a href="index.html">Početna</a>
+            <a href="radovi.html">Radovi</a>
+            <a href="blog.html">Blog</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="https://github.com/PetarKomsic">GitHub</a>
+        </nav>
+        <p>2026.</p>
     </footer>
 </body>
 </html>
