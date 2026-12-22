@@ -19,8 +19,8 @@
   <meta property="og:image:alt" content="The name Petar Komšić written in pixels on a black background">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232323ff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M2 1h3v1H2zM2 2h1v5H2zM5 2h1v2H5zM3 4h2v1H3z'/%3E%3C/svg%3E">
-  <link rel="preload" href="fontovi/linija.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff9d00' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23000' d='M2 1h3v1H2zM2 2h1v5H2zM5 2h1v2H5zM3 4h2v1H3z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fontovi/tekst-27.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stil.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -29,8 +29,10 @@
 
 <header class="traka">
   <a class="ime" href="#pocetna">Petar Komšić</a>
-  <a class="pilula" href="#kontakt" aria-label="Open to internships and student projects. Go to contact.">
-    <span class="klizi" aria-hidden="true"><span>Open to internships and student projects<i></i>Open to internships and student projects<i></i></span><span>Open to internships and student projects<i></i>Open to internships and student projects<i></i></span></span>
+  <a class="sredina signal" href="#kontakt" aria-label="Open to internships and student projects. Go to contact.">
+    <canvas width="36" height="22" aria-hidden="true"></canvas>
+    <span aria-hidden="true"><b>open to internships</b><u hidden></u></span>
+    <canvas width="36" height="22" aria-hidden="true"></canvas>
   </a>
   <div class="desno">
     <a class="jezik" href="index.html" hreflang="bs" lang="bs" aria-label="Verzija na bosanskom">BS</a>
@@ -39,12 +41,12 @@
 </header>
 
 <div class="sine" aria-hidden="true">
-  <div class="sina"><span>//Works</span></div>
-  <div class="sina"><span>//Profile</span></div>
-  <div class="sina"><span>//What I do</span></div>
-  <div class="sina"><span>//Terminal</span></div>
-  <div class="sina"><span>//Routes</span></div>
-  <div class="sina plava"><span>//Contact</span></div>
+  <div class="sina"><span><em>~/</em>works</span></div>
+  <div class="sina"><span><em>~/</em>profile</span></div>
+  <div class="sina"><span><em>~/</em>what-i-do</span></div>
+  <div class="sina"><span><em>~/</em>terminal</span></div>
+  <div class="sina"><span><em>~/</em>routes</span></div>
+  <div class="sina zadnja"><span><em>~/</em>contact</span></div>
 </div>
 
 <main>
@@ -71,35 +73,32 @@
   </section>
 
   <section class="lista" id="radovi" aria-label="Works">
-    <div class="filteri">
+    <div class="naredbe">
+      <p aria-hidden="true"><em>petar ~/works &gt;</em> <span>ls</span><i class="kursor"></i></p>
       <div role="group" aria-label="Show works from an area">
-        <button type="button" data-oblast="sve" aria-pressed="true"><i class="krug"></i>All</button>
-        <button type="button" data-oblast="ai" aria-pressed="false"><i class="krug"></i>AI</button>
-        <button type="button" data-oblast="sistemi" aria-pressed="false"><i class="krug"></i>Systems</button>
-        <button type="button" data-oblast="sigurnost" aria-pressed="false"><i class="krug"></i>Security</button>
-        <button type="button" data-oblast="fakultet" aria-pressed="false"><i class="krug"></i>Faculty</button>
-      </div>
-      <div role="group" aria-label="List layout">
-        <button type="button" data-izgled="lista" aria-pressed="true">List</button>
-        <button type="button" data-izgled="mreza" aria-pressed="false">Grid</button>
+        <button type="button" data-oblast="sve" aria-pressed="true">all</button>
+        <button type="button" data-oblast="ai" aria-pressed="false">ai</button>
+        <button type="button" data-oblast="sistemi" aria-pressed="false">systems</button>
+        <button type="button" data-oblast="sigurnost" aria-pressed="false">security</button>
+        <button type="button" data-oblast="fakultet" aria-pressed="false">faculty</button>
       </div>
       <p class="skriveno" role="status"></p>
     </div>
     <ul>
-      <li data-oblast="ai"><a href="#rad-ai" data-slika="ai"><small>/001</small><b>Local AI experiments</b><span class="alati"><em>[/&gt; tools :]</em> <i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></span></a></li>
-      <li data-oblast="sistemi"><a href="#rad-server" data-slika="server"><small>/002</small><b>Home media server</b><span class="alati"><em>[/&gt; tools :]</em> <i>Docker</i> <i>Jellyfin</i></span></a></li>
-      <li data-oblast="sistemi"><a href="#rad-linux" data-slika="linux"><small>/003</small><b>Moving to Linux</b><span class="alati"><em>[/&gt; tools :]</em> <i>CachyOS</i> <i>Niri</i> <i>iNiR</i></span></a></li>
-      <li data-oblast="sistemi"><a href="#rad-android" data-slika="android"><small>/004</small><b>Android custom ROMs</b><span class="alati"><em>[/&gt; tools :]</em> <i>PixelOS</i> <i>postmarketOS</i></span></a></li>
-      <li data-oblast="sigurnost"><a href="#rad-ctf" data-slika="ctf"><small>/005</small><b>CTF practice and Kali Linux</b><span class="alati"><em>[/&gt; tools :]</em> <i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></span></a></li>
-      <li data-oblast="fakultet ai"><a href="#rad-fakultet" data-slika="fakultet"><small>/006</small><b>Faculty projects</b><span class="alati"><em>[/&gt; tools :]</em> <i>Python</i> <i>MS Access</i></span></a></li>
+      <li data-oblast="ai"><a href="#rad-ai" data-slika="ai"><small>0x01</small><b>Local AI experiments</b><span class="alati"><i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-server" data-slika="server"><small>0x02</small><b>Home media server</b><span class="alati"><i>Docker</i> <i>Jellyfin</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-linux" data-slika="linux"><small>0x03</small><b>Moving to Linux</b><span class="alati"><i>CachyOS</i> <i>Niri</i> <i>iNiR</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-android" data-slika="android"><small>0x04</small><b>Android custom ROMs</b><span class="alati"><i>PixelOS</i> <i>postmarketOS</i></span></a></li>
+      <li data-oblast="sigurnost"><a href="#rad-ctf" data-slika="ctf"><small>0x05</small><b>CTF practice and Kali Linux</b><span class="alati"><i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></span></a></li>
+      <li data-oblast="fakultet ai"><a href="#rad-fakultet" data-slika="fakultet"><small>0x06</small><b>Faculty projects</b><span class="alati"><i>Python</i> <i>MS Access</i></span></a></li>
     </ul>
   </section>
 
   <section class="staza" id="profil" aria-label="Profile">
     <div class="kamera">
-      <canvas class="desktop" id="desktop" role="img" aria-label="My Linux desktop: stars in the background, and on the right the weather, a clock and computer load"></canvas>
+      <canvas class="crna-rupa" id="rupa" role="img" aria-label="Animated black hole: glowing gas circles around it, and gravity bends the light so the far side of the disk is visible too"></canvas>
       <div class="kadar">
-        <div class="panel mjesto"><img src="slike/linux.webp" width="1920" height="1080" alt="My Linux desktop: stars in the background, and on the right the weather, a clock and computer load"></div>
+        <div class="panel mjesto"><img src="slike/rupa.webp" width="1280" height="800" alt="Black hole with a disk of glowing gas"></div>
         <div class="panel bio">
           <p>I am Petar Komšić. Alongside my studies I work on things I can try out on my own computer. I use Linux, I set up a home media server and I tested local AI models. Through CTF challenges I am learning the basics of computer security.</p>
           <p>Through student projects or an internship I would like to gain more experience in security and AI, and see which of the two I want to focus on.</p>
@@ -114,7 +113,7 @@
             <li style="--v:53"><h3>Arch Linux</h3><p>It comes with almost nothing set up, so I put the system together myself. First on the laptop, then on my main computer.</p></li>
             <li style="--v:40"><h3>CachyOS</h3><p>This is where I stayed. I replaced Hyprland with the more stable Niri compositor and the iNiR shell.</p></li>
           </ol>
-          <canvas id="pingvin" width="16" height="17" aria-hidden="true"></canvas>
+          <canvas id="pingvin" width="32" height="34" aria-hidden="true"></canvas>
         </div>
       </div>
     </div>
@@ -125,7 +124,7 @@
     <div class="tekstovi">
       <article>
         <div>
-          <p class="broj" aria-hidden="true">S//01</p>
+          <p class="broj" aria-hidden="true"><em>~/what-i-do/</em>ai</p>
           <h2>Artificial intelligence</h2>
           <p class="opis">On a computer with 8 GB of VRAM I tested local language models, OCR, face recognition and cloning my own voice. I used them mostly for C++ code, Linux and maths problems. When the context fills the memory, the model stops. I tried larger models through OpenRouter.</p>
           <p class="alati"><i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></p>
@@ -133,7 +132,7 @@
       </article>
       <article>
         <div>
-          <p class="broj" aria-hidden="true">S//02</p>
+          <p class="broj" aria-hidden="true"><em>~/what-i-do/</em>linux</p>
           <h2>Linux</h2>
           <p class="opis">On my main computer I use CachyOS with the Niri compositor and the iNiR shell. I arrived at that setup by trying different distributions and desktop environments. Moving to Linux has greatly sped up my progress and my knowledge of computers, systems and programming.</p>
           <p class="alati"><i>CachyOS</i> <i>Niri</i> <i>iNiR</i></p>
@@ -141,7 +140,7 @@
       </article>
       <article>
         <div>
-          <p class="broj" aria-hidden="true">S//03</p>
+          <p class="broj" aria-hidden="true"><em>~/what-i-do/</em>home-lab</p>
           <h2>Home lab</h2>
           <p class="opis">Jellyfin runs in Docker on my home server. It reads a media library sorted into folders and shows it in the app on the TV, so I watch everything I have from one place.</p>
           <p class="alati"><i>Docker</i> <i>Jellyfin</i></p>
@@ -149,7 +148,7 @@
       </article>
       <article>
         <div>
-          <p class="broj" aria-hidden="true">S//04</p>
+          <p class="broj" aria-hidden="true"><em>~/what-i-do/</em>security</p>
           <h2>Cybersecurity</h2>
           <p class="opis">I am learning the basics through CTF challenges on TryHackMe and pwn.college. In them you look for a hidden piece of text called a flag. In Kali Linux and Parrot OS I used Wireshark to analyse network traffic, and Hashcat and John the Ripper for exercises with hashed passwords.</p>
           <p class="alati"><i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></p>
@@ -158,6 +157,7 @@
     </div>
   </section>
 
+  <!-- Second half of the flag: cG9kX21hc2tvbX0= -->
   <section class="terminal" id="terminal" aria-labelledby="n-terminal">
     <div class="drzac">
       <div class="prozor">
@@ -204,6 +204,8 @@
     </div>
   </section>
 </main>
+
+<div class="napredak" aria-hidden="true"><span></span><div><canvas></canvas></div><b>0%</b></div>
 
 <canvas class="mreza" aria-hidden="true"></canvas>
 <canvas class="prelaz" popover="manual" aria-hidden="true"></canvas>

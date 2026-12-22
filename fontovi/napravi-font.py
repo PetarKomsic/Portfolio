@@ -1,12 +1,14 @@
-"""Pravi pikselne fontove "Linija" i "Linija Velika" od najtanjeg reza fonta Geist (OFL).
+"""Pravi pikselne fontove "Tekst", "Naslov" i "Natpis" od fonta Inter Tight (OFL).
 
 Svako slovo se rasterizuje na malu mrežu, pa se od upaljenih ćelija složi obris.
-Linija:        22 ćelije po em, linija debela jednu ćeliju. Oštra je na 22, 44, 66, 88 px.
-Linija Velika: 44 ćelije po em, samo za velike natpise koji se crtaju na platnu.
+Broj u imenu je broj ćelija po em. Font je oštar samo kad je ćelija cijeli broj piksela ekrana,
+pa mjere.js za svaku veličinu i uvećanje stranice izabere mrežu koja se najbolje uklapa.
+Tekst ima liniju od jedne ćelije, Naslov od dvije, a Natpis je za velike riječi koje se crtaju na platnu.
 
-Pokretanje: uv run --with freetype-py --with fonttools --with brotli --with uharfbuzz python napravi-font.py
+Pokretanje (izvor je InterTight[wght].ttf s Google Fontsa):
+uv run --with freetype-py --with fonttools --with brotli --with uharfbuzz python napravi-font.py InterTight.ttf
 """
-import io, pathlib
+import io, pathlib, sys
 import freetype as ft
 import uharfbuzz as hb
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -16,17 +18,16 @@ from fontTools.ttLib import TTFont
 
 OVDJE = pathlib.Path(__file__).parent
 CELIJA = 100
-# Strelice kojih nema u Geistu. Prvi broj je visina gornjeg reda iznad osnovne linije.
+ZNAKOVI = {chr(k) for k in range(32, 127)} | set('čćšžđČĆŠŽĐ–—…„“”’·×°')
+# Strelica nacrtana ručno, da joj linija bude ista kao kod slova. Prvi broj je visina gornjeg reda iznad osnovne linije.
 CRTANI = {
-    '↳': (12, ['X.........', 'X.........', 'X.........', 'X......X..', 'X.......X.', 'XXXXXXXXXX', '........X.', '.......X..']),
     '→': (10, ['.......X...', '........X..', '.........X.', 'XXXXXXXXXXX', '.........X.', '........X..', '.......X...']),
 }
 
 
 def otpakuj():
-    f = TTFont(OVDJE / 'geist.woff2'); f.flavor = None
-    b = io.BytesIO(); f.save(b)
-    return f, b.getvalue()
+    podaci = pathlib.Path(sys.argv[1]).read_bytes()
+    return TTFont(io.BytesIO(podaci)), podaci
 
 
 def bitmapa(lice, znak):
@@ -34,7 +35,7 @@ def bitmapa(lice, znak):
     g, b = lice.glyph, lice.glyph.bitmap
     celije = {(g.bitmap_left + x, g.bitmap_top - 1 - y) for y in range(b.rows) for x in range(b.width)
               if b.buffer[y * b.pitch + (x >> 3)] >> (7 - (x & 7)) & 1}
-    return celije, g.advance.x >> 6
+    return celije, round(g.linearHoriAdvance / 65536)
 
 
 def obris(celije):
@@ -67,8 +68,8 @@ def obris(celije):
 
 
 def razmaci(podaci, debljina, slova, ppem):
-    """Razmaci između parova iz Geista, zaokruženi na cijelu ćeliju."""
-    font = hb.Font(hb.Face(podaci)); font.set_variations({'wght': debljina})
+    """Razmaci između parova iz izvornog fonta, zaokruženi na cijelu ćeliju."""
+    lice = hb.Face(podaci); font = hb.Font(lice); font.set_variations({'wght': debljina})
     def sirina(t):
         b = hb.Buffer(); b.add_str(t); b.guess_segment_properties(); hb.shape(font, b, {'liga': False})
         return sum(p.x_advance for p in b.glyph_positions)
@@ -76,15 +77,15 @@ def razmaci(podaci, debljina, slova, ppem):
     van = {}
     for a in slova:
         for b in slova:
-            k = round((sirina(a + b) - sama[a] - sama[b]) / 1000 * ppem)
-            if k: van[a, b] = k
+            k = round((sirina(a + b) - sama[a] - sama[b]) / lice.upem * ppem)
+            if k < 0: van[a, b] = k
     return van
 
 
 def napravi(ime, datoteka, ppem, debljina, samo=None):
     izvor, podaci = otpakuj()
     lice = ft.Face(io.BytesIO(podaci)); lice.set_var_design_coords([debljina]); lice.set_pixel_sizes(0, ppem)
-    znakovi = [chr(k) for k in sorted(izvor.getBestCmap()) if samo is None or chr(k) in samo]
+    znakovi = [chr(k) for k in sorted(izvor.getBestCmap()) if chr(k) in (samo or ZNAKOVI)]
     glifi, sirine, mapa = {'.notdef': TTGlyphPen(None).glyph()}, {'.notdef': (ppem // 2 * CELIJA, 0)}, {}
     for z in znakovi:
         celije, korak = bitmapa(lice, z); n = f'u{ord(z):04X}'
@@ -100,8 +101,8 @@ def napravi(ime, datoteka, ppem, debljina, samo=None):
     fb.setupGlyphOrder(list(glifi)); fb.setupCharacterMap(mapa); fb.setupGlyf(glifi); fb.setupHorizontalMetrics(sirine)
     gore, dolje = round(ppem * 1.0) * CELIJA, -round(ppem * .27) * CELIJA
     fb.setupHorizontalHeader(ascent=gore, descent=dolje)
-    fb.setupNameTable({'familyName': ime, 'styleName': 'Regular', 'copyright': izvor['name'].getDebugName(0) or 'Geist (OFL)',
-                       'licenseDescription': 'Prerada fonta Geist, SIL Open Font License 1.1', 'licenseInfoURL': 'https://openfontlicense.org'})
+    fb.setupNameTable({'familyName': ime, 'styleName': 'Regular', 'copyright': izvor['name'].getDebugName(0),
+                       'licenseDescription': 'Prerada fonta Inter Tight, SIL Open Font License 1.1', 'licenseInfoURL': 'https://openfontlicense.org'})
     fb.setupOS2(sTypoAscender=gore, sTypoDescender=dolje, usWinAscent=gore, usWinDescent=-dolje, usWeightClass=400)
     fb.setupPost()
     slova = [z for z in znakovi if z.isalpha() and (ord(z) < 128 or z in 'čćšžđČĆŠŽĐ')]
@@ -113,5 +114,6 @@ def napravi(ime, datoteka, ppem, debljina, samo=None):
     print(datoteka, len(mapa), 'znakova,', len(par), 'parova,', (OVDJE / datoteka).stat().st_size, 'B')
 
 
-napravi('Linija', 'linija.woff2', 22, 100)
-napravi('Linija Velika', 'linija-velika.woff2', 44, 170, set('ABCDEFGHIJKLMNOPQRSTUVWXYZČĆŠŽĐ '))
+for ppem in (22, 27, 33): napravi(f'Tekst {ppem}', f'tekst-{ppem}.woff2', ppem, 200)
+for ppem, debljina in ((33, 380), (40, 310), (44, 300)): napravi(f'Naslov {ppem}', f'naslov-{ppem}.woff2', ppem, debljina)
+napravi('Natpis', 'natpis.woff2', 44, 170, set('ABCDEFGHIJKLMNOPQRSTUVWXYZČĆŠŽĐ '))

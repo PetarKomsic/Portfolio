@@ -11,11 +11,11 @@ Dizajn je inspirisan stranicom [henrynorthington.com](https://www.henrynorthingt
 ## Izmjene
 
 - Svaka izmjena teksta ide i u `index.html` i u `en.html`.
-- Poslije izmjene `.js` fajlova treba ponovo složiti `skripta.js`:
+- Poslije izmjene `.js` fajlova treba ponovo složiti `skripta.js` i `404.js`:
 
 ```sh
 npm install
 npm run build
 ```
 
-Fontovi Geist, Redaction i Silkscreen su pod OFL licencom, a licence su u folderu `fontovi`. Lenis je pod MIT licencom (`LICENCA-lenis.txt`).
+Pikselni fontovi su napravljeni od fonta Inter Tight (`fontovi/napravi-font.py`). Inter Tight i Redaction su pod OFL licencom, a licence su u folderu `fontovi`. Lenis je pod MIT licencom (`LICENCA-lenis.txt`).

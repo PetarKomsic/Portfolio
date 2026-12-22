@@ -1,5 +1,7 @@
 // Zajednički alat: sve na stranici se prvo nacrta u malu 1-bitnu plohu, pa se svaka upaljena ćelija crta kao kvadrat.
-export const PLAVA = '#2323ff', BIJELA = '#ffffff', SIVA = '#74747f';
+export const BIJELA = '#ffffff', SIVA = '#74747f', CRNA = '#000000';
+// Naglasak, njegova svijetla i srednja nijansa, i boja slova koja se na njemu čitaju. Iste su i u stil.css.
+export const AKCENT = '#ff9d00', SVIJETLA = '#ffd08a', SREDNJA = '#ffb93d', TINTA = '#000000';
 export const stegni = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const meko = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
@@ -13,10 +15,10 @@ const pc = ploha.getContext('2d', { willReadFrequently: true });
 export function celije(w, h, crtaj) {
   ploha.width = w; ploha.height = h;
   pc.save(); crtaj(pc); pc.restore();
-  const d = pc.getImageData(0, 0, w, h).data, van = [];
+  const d = pc.getImageData(0, 0, w, h).data, van = [], poznate = new Map([AKCENT, SVIJETLA].map(b => [parseInt(b.slice(1), 16), b]));
   for (let i = 0, n = 0; i < d.length; i += 4, n++) {
     if (d[i + 3] < 110) continue;
-    van.push({ x: n % w, y: n / w | 0, boja: d[i] > 180 ? BIJELA : d[i + 2] > 180 ? PLAVA : SIVA });
+    van.push({ x: n % w, y: n / w | 0, boja: poznate.get(d[i] << 16 | d[i + 1] << 8 | d[i + 2]) ?? (d[i] > 180 ? BIJELA : SIVA) });
   }
   return van;
 }
@@ -48,10 +50,11 @@ export const smjesti = (lista, x0, y0, v) => lista.map(p => ({ ...p, x: Math.rou
 // Roj: pikseli jednog crteža koji na skrol odlete i slože drugi.
 export class Roj {
   constructor(platno, bojaLeta) {
-    this.c = platno; this.x = platno.getContext('2d'); this.bojaLeta = bojaLeta; this.mis = null; this.ziv = false;
+    this.c = platno; this.x = platno.getContext('2d'); this.leti = bojaLeta; this.mis = null; this.ziv = false;
   }
+  get bojaLeta() { return this.leti ?? AKCENT; }
   velicina() {
-    this.dpr = Math.min(devicePixelRatio || 1, 2);
+    this.dpr = Math.min(devicePixelRatio || 1, 3);
     this.w = this.c.width = Math.round(this.c.clientWidth * this.dpr);
     this.h = this.c.height = Math.round(this.c.clientHeight * this.dpr);
   }
@@ -65,22 +68,23 @@ export class Roj {
         cx: Math.round(this.w / 2 + (i % str - str / 2) * v), cy: Math.round(this.h / 2 + (str / 2 - Math.floor(i / str)) * v), ox: 0, oy: 0 };
     });
   }
-  // Plavi blok koji se puni dok se stranica učitava.
+  // Blok koji se puni dok se stranica učitava.
   punjenje(udio) {
-    const { x: c, p } = this; c.clearRect(0, 0, this.w, this.h); c.fillStyle = PLAVA;
+    const { x: c, p } = this; c.clearRect(0, 0, this.w, this.h); c.fillStyle = AKCENT;
     for (let i = 0; i < p.length * udio; i++) c.fillRect(p[i].cx, p[i].cy, p[i].a.v, p[i].a.v);
   }
   rasprsni(t) {
     const c = this.x; c.clearRect(0, 0, this.w, this.h);
     for (const q of this.p) {
       const e = izlaz(stegni((t - q.r * .45) / .55)), v = q.a.v;
-      c.fillStyle = e > .86 ? BIJELA : PLAVA;
+      c.fillStyle = e > .86 ? BIJELA : AKCENT;
       c.fillRect(Math.round(lerp(q.cx, q.a.x, e) / v) * v, Math.round((lerp(q.cy, q.a.y, e) + q.luk * .5 * Math.sin(Math.PI * e)) / v) * v, v, v);
     }
   }
   // m: 0 prvi crtež, 1 drugi. ruta: dokle su iscrtani pikseli koji imaju svoj red.
   crtaj(m, ruta = 1) {
-    const c = this.x, mis = this.mis, R = 92 * this.dpr; let boja = '', ziv = false;
+    const c = this.x, mis = this.mis, R = 92 * this.dpr, sad = performance.now(), prati = 1 - Math.exp(-Math.min(50, sad - (this.prije ?? 0)) / 95); let boja = '', ziv = false;
+    this.prije = sad;
     c.clearRect(0, 0, this.w, this.h);
     for (const q of this.p) {
       const { a, b } = q;
@@ -95,7 +99,7 @@ export class Roj {
           const dx = x - mis.x, dy = y - mis.y, d = Math.hypot(dx, dy);
           if (d < R) { const s = (1 - d / R) ** 2 * R * .9 / (d || 1); tx = dx * s; ty = dy * s; }
         }
-        q.ox += (tx - q.ox) * .16; q.oy += (ty - q.oy) * .16;
+        q.ox += (tx - q.ox) * prati; q.oy += (ty - q.oy) * prati;
         if (Math.abs(q.ox) + Math.abs(q.oy) < .4 && !tx && !ty) q.ox = q.oy = 0;
         else { ziv = true; x += Math.round(q.ox / v) * v; y += Math.round(q.oy / v) * v; if (Math.abs(q.ox) + Math.abs(q.oy) > v * 1.5) f = this.bojaLeta; }
       }
