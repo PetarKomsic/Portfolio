@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Petar Komšić</title>
+  <link rel="canonical" href="https://petarkomsic.github.io/Portfolio/">
+  <link rel="alternate" hreflang="bs" href="https://petarkomsic.github.io/Portfolio/">
+  <link rel="alternate" hreflang="en" href="https://petarkomsic.github.io/Portfolio/en.html">
+  <meta name="description" content="Portfolio Petra Komšića, studenta kompjuterskih nauka na PMF-u u Sarajevu: lokalni AI, kućni server, Linux i kibernetička sigurnost.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://petarkomsic.github.io/Portfolio/">
+  <meta property="og:locale" content="bs_BA">
+  <meta property="og:title" content="Petar Komšić">
+  <meta property="og:description" content="Student kompjuterskih nauka u Sarajevu. Lokalni AI, kućni server, Linux i kibernetička sigurnost.">
+  <meta property="og:image" content="https://petarkomsic.github.io/Portfolio/slike/dijeljenje.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ime Petar Komšić ispisano pikselima na crnoj pozadini">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232323ff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M2 1h3v1H2zM2 2h1v5H2zM5 2h1v2H5zM3 4h2v1H3z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fontovi/linija.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="preskoci" href="#radovi">Preskoči na radove</a>
+
+<header class="traka">
+  <a class="ime" href="#pocetna">Petar Komšić</a>
+  <a class="pilula" href="#kontakt" aria-label="Otvoren za praksu i studentske projekte. Idi na kontakt.">
+    <span class="klizi" aria-hidden="true"><span>Otvoren za praksu i studentske projekte<i></i>Otvoren za praksu i studentske projekte<i></i></span><span>Otvoren za praksu i studentske projekte<i></i>Otvoren za praksu i studentske projekte<i></i></span></span>
+  </a>
+  <div class="desno">
+    <a class="jezik" href="en.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+    <a class="otvori-meni" href="#meni" aria-haspopup="dialog">Meni</a>
+  </div>
+</header>
+
+<div class="sine" aria-hidden="true">
+  <div class="sina"><span>//Radovi</span></div>
+  <div class="sina"><span>//Profil</span></div>
+  <div class="sina"><span>//Čime se bavim</span></div>
+  <div class="sina"><span>//Terminal</span></div>
+  <div class="sina"><span>//Rute</span></div>
+  <div class="sina plava"><span>//Kontakt</span></div>
+</div>
+
+<main>
+  <section class="staza" id="pocetna">
+    <div class="kamera">
+      <canvas class="roj" id="roj-ime" aria-hidden="true"></canvas>
+      <div class="kadar">
+        <div class="panel uvod">
+          <h1>Petar Komšić</h1>
+          <p class="ko">Student druge godine kompjuterskih nauka na Prirodno-matematičkom fakultetu u Sarajevu.</p>
+          <div class="dno">
+            <p class="zanima">Najviše me zanimaju kibernetička sigurnost i vještačka inteligencija.</p>
+            <a class="skrolaj" href="#radovi">Skrolaj <span aria-hidden="true">→</span></a>
+            <dl class="status">
+              <div><dt>Studij</dt><dd>KN na PMF-u</dd></div>
+              <div><dt>Kućni lab</dt><dd>online</dd></div>
+              <div><dt>Lokacija</dt><dd>Sarajevo</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="panel naslovni"><h2>Izabrani radovi</h2></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lista" id="radovi" aria-label="Radovi">
+    <div class="filteri">
+      <div role="group" aria-label="Prikaži radove iz oblasti">
+        <button type="button" data-oblast="sve" aria-pressed="true"><i class="krug"></i>Svi</button>
+        <button type="button" data-oblast="ai" aria-pressed="false"><i class="krug"></i>AI</button>
+        <button type="button" data-oblast="sistemi" aria-pressed="false"><i class="krug"></i>Sistemi</button>
+        <button type="button" data-oblast="sigurnost" aria-pressed="false"><i class="krug"></i>Sigurnost</button>
+        <button type="button" data-oblast="fakultet" aria-pressed="false"><i class="krug"></i>Fakultet</button>
+      </div>
+      <div role="group" aria-label="Izgled liste">
+        <button type="button" data-izgled="lista" aria-pressed="true">Lista</button>
+        <button type="button" data-izgled="mreza" aria-pressed="false">Mreža</button>
+      </div>
+      <p class="skriveno" role="status"></p>
+    </div>
+    <ul>
+      <li data-oblast="ai"><a href="#rad-ai" data-slika="ai"><small>/001</small><b>Lokalni AI eksperimenti</b><span class="alati"><em>[/&gt; alati :]</em> <i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-server" data-slika="server"><small>/002</small><b>Kućni medijski server</b><span class="alati"><em>[/&gt; alati :]</em> <i>Docker</i> <i>Jellyfin</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-linux" data-slika="linux"><small>/003</small><b>Prelazak na Linux</b><span class="alati"><em>[/&gt; alati :]</em> <i>CachyOS</i> <i>Niri</i> <i>iNiR</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-android" data-slika="android"><small>/004</small><b>Android Custom ROM-ovi</b><span class="alati"><em>[/&gt; alati :]</em> <i>PixelOS</i> <i>postmarketOS</i></span></a></li>
+      <li data-oblast="sigurnost"><a href="#rad-ctf" data-slika="ctf"><small>/005</small><b>CTF vježbe i Kali Linux</b><span class="alati"><em>[/&gt; alati :]</em> <i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></span></a></li>
+      <li data-oblast="fakultet ai"><a href="#rad-fakultet" data-slika="fakultet"><small>/006</small><b>Fakultetski projekti</b><span class="alati"><em>[/&gt; alati :]</em> <i>Python</i> <i>MS Access</i></span></a></li>
+    </ul>
+  </section>
+
+  <section class="staza" id="profil" aria-label="Profil">
+    <div class="kamera">
+      <canvas class="desktop" id="desktop" role="img" aria-label="Moj Linux desktop: zvijezde u pozadini, a desno vrijeme, sat i opterećenje računara"></canvas>
+      <div class="kadar">
+        <div class="panel mjesto"><img src="slike/linux.webp" width="1920" height="1080" alt="Moj Linux desktop: zvijezde u pozadini, a desno vrijeme, sat i opterećenje računara"></div>
+        <div class="panel bio">
+          <p>Ja sam Petar Komšić. Uz fakultet se bavim stvarima koje mogu isprobati na svom računaru. Koristim Linux, postavio sam kućni medijski server i testirao lokalne AI modele. Kroz CTF zadatke učim osnove računarske sigurnosti.</p>
+          <p>Volio bih kroz studentske projekte ili praksu steći više iskustva u sigurnosti i AI-ju i vidjeti kojoj se oblasti želim više posvetiti.</p>
+        </div>
+        <div class="panel put">
+          <h2>Moj put do CachyOS-a</h2>
+          <ol>
+            <li style="--v:66"><h3>Windows</h3><p>Od prvog računara s Windowsom XP pa sve do Windowsa 11. Za Linux sam znao od osnovne škole, ali ga nisam probao.</p></li>
+            <li style="--v:54"><h3>Pop!_OS</h3><p>Prvi Linux na laptopu. Za WiFi karticu nije bilo drivera, pa sam kupio USB adapter.</p></li>
+            <li style="--v:60"><h3>Zorin OS</h3><p>Još bolje iskustvo, ali ni njega nisam dugo koristio.</p></li>
+            <li style="--v:47"><h3>Fedora</h3><p>Nekoliko mjeseci uz KDE Plasmu, dok nisam naišao na uređene Hyprland sisteme.</p></li>
+            <li style="--v:53"><h3>Arch Linux</h3><p>Dolazi skoro bez ikakvog uređenja, pa sam sistem složio sam. Prvo na laptopu, onda i na glavnom računaru.</p></li>
+            <li style="--v:40"><h3>CachyOS</h3><p>Ovdje sam ostao. Hyprland sam zamijenio stabilnijim Niri kompozitorom i iNiR shellom.</p></li>
+          </ol>
+          <canvas id="pingvin" width="16" height="17" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oblasti" id="oblasti" aria-label="Čime se bavim">
+    <div class="ilustracija"><canvas id="scena" aria-hidden="true"></canvas></div>
+    <div class="tekstovi">
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//01</p>
+          <h2>Vještačka inteligencija</h2>
+          <p class="opis">Na računaru s 8 GB VRAM-a testirao sam lokalne jezičke modele, OCR, prepoznavanje lica i kloniranje vlastitog glasa. Najviše sam ih koristio za C++ kod, Linux i matematičke zadatke. Kad kontekst popuni memoriju, model stane. Veće modele probao sam preko OpenRoutera.</p>
+          <p class="alati"><i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//02</p>
+          <h2>Linux</h2>
+          <p class="opis">Na glavnom računaru koristim CachyOS s Niri kompozitorom i iNiR shellom. Do tog setupa sam došao isprobavanjem raznih distribucija i radnih okruženja. Prelazak na Linux znatno je ubrzao moj napredak i znanje o računarima, sistemima i programiranju.</p>
+          <p class="alati"><i>CachyOS</i> <i>Niri</i> <i>iNiR</i></p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//03</p>
+          <h2>Kućni lab</h2>
+          <p class="opis">Film odaberem na televizoru, a ostalo rade servisi u Dockeru: Radarr i Sonarr ga pronađu, qBittorrent ga preuzme, a onda ga rasporede u svoj folder. Jellyfin ga očita i prikaže u aplikaciji na TV-u.</p>
+          <p class="alati"><i>Docker</i> <i>Jellyfin</i> <i>Radarr i Sonarr</i></p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//04</p>
+          <h2>Kibernetička sigurnost</h2>
+          <p class="opis">Osnove učim kroz CTF zadatke na platformama TryHackMe i pwn.college. U njima tražiš skriveni tekst koji se zove zastavica. U Kali Linuxu i Parrot OS-u koristio sam Wireshark za analizu mrežnog prometa, a Hashcat i John the Ripper za vježbe s hashiranim lozinkama.</p>
+          <p class="alati"><i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="terminal" id="terminal" aria-labelledby="n-terminal">
+    <div class="drzac">
+      <div class="prozor">
+        <header><i class="krug puni"></i><i class="krug"></i><i class="krug"></i><h2 id="n-terminal">Terminal</h2></header>
+        <div class="ispis">
+          <div class="redovi" role="log"></div>
+          <form><label for="naredba">petar ~ &gt;</label><input id="naredba" type="text" aria-label="Naredba" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="60" placeholder="upiši help"></form>
+        </div>
+        <div class="prijedlozi" role="group" aria-label="Naredbe">
+          <button type="button">help</button>
+          <button type="button">whoami</button>
+          <button type="button">radovi</button>
+          <button type="button">put</button>
+          <button type="button">ctf</button>
+          <button type="button">kontakt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="staza" id="zavrsna">
+    <div class="kamera">
+      <canvas class="roj" id="roj-kraj" role="img" aria-label="Karta Bosne i Hercegovine s rutama dostave iz mog projekta"></canvas>
+      <div class="kadar">
+        <div class="panel ruta">
+          <div>
+            <h2>Rute dostave po BiH</h2>
+            <p class="opis">Projekat za Uvod u vještačku inteligenciju: kako rasporediti robu po vozilima i obići markete širom BiH. Na karti su rute koje je pronašao program.</p>
+            <p class="alati"><i>Python</i></p>
+          </div>
+        </div>
+        <div class="panel kontakt" id="kontakt">
+          <h2>Javi se</h2>
+          <p class="poziv">Imaš pitanje o nekom projektu, ideju za saradnju ili praksu?</p>
+          <div class="veze">
+            <a class="dugme" id="github" href="https://github.com/PetarKomsic"><span>Otvori moj GitHub</span></a>
+          </div>
+          <footer>
+            <p>Prirodno-matematički fakultet, Zmaja od Bosne 33–35, Sarajevo. <a href="https://www.openstreetmap.org/?mlat=43.85428&amp;mlon=18.39453#map=17/43.85428/18.39453">Otvori na mapi</a></p>
+            <p>Petar Komšić, 2026.</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas class="mreza" aria-hidden="true"></canvas>
+<canvas class="prelaz" popover="manual" aria-hidden="true"></canvas>
+
+<dialog id="meni" class="meni" aria-label="Meni" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <nav>
+    <a href="#pocetna">Početna</a>
+    <a href="#radovi">Radovi</a>
+    <a href="#profil">Profil</a>
+    <a href="#oblasti">Čime se bavim</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</dialog>
+
+<dialog class="rad" id="rad-ai" aria-labelledby="n-ai" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <article>
+    <h2 id="n-ai">Lokalni AI eksperimenti i modeli preko API-ja</h2>
+    <p class="datum"><time datetime="2026-11-21">21. novembar 2026.</time></p>
+    <img src="slike/ai.webp" width="1920" height="1080" loading="lazy" alt="LM Studio s lokalnim modelom koji odgovara na zadatak o dva vrča">
+    <p>Na računaru s 8 GB VRAM-a i 16 GB RAM-a testirao sam lokalne jezičke modele, OCR i prepoznavanje lica. Isprobao sam i kloniranje vlastitog glasa. Iz uzorka od 10 do 20 sekundi dobio sam isječak od 5 sekundi, čije je generiranje na procesoru trajalo oko 5 minuta.</p>
+    <p>Jezičke modele pokretao sam uglavnom u LM Studiju. Isprobavao sam Qwen modele od 4B i 9B parametara, uključujući Instruct i Coder varijante, kao i Llama 3 8B, Gemmu i VibeThinker 3B. Najčešće sam koristio kvantizacije Q4_K_M i Q5_K_M s kontekstom od 8-16K tokena. Mijenjao sam i temperaturu te postavku koja ograničava ponavljanje u odgovoru (repetition penalty).</p>
+    <p>Qwen modeli su se ukupno najbolje pokazali u mojim testovima, a VibeThinker 3B je dao najbolji rezultat na jednom logičkom zadatku. Gemma mi je bolje odgovarala za opći razgovor. Qwythos i Qwable su u jednom testu ponavljali dijelove odgovora dok nisu popunili kontekst. Najviše sam ih koristio za pisanje C++ koda, upravljanje Linux sistemom i rješavanje matematičkih zadataka za predmete Analiza, Statistika, Numeričke metode i druge. Bili su iznenađujuće dobri za C++ i Linux s obzirom na veličinu modela, performanse grafičke i mali kontekst, a najslabiji za matematiku, što je i očekivano za ovu veličinu modela. Probao sam i posebnu varijantu Qwen 2.5 Math, ali nije dala dovoljno dobre rezultate.</p>
+    <p>Na mobitelu i laptopu sam pokrenuo i pet-šest edge AI modela, odnosno malih modela napravljenih za rad na slabijem hardveru.</p>
+    <p>Zasebno sam isprobao Qwen Image, OCR modele i model za prepoznavanje lica. Model me uspješno prepoznao na fotografijama snimljenim u različitim uvjetima. Za kloniranje glasa koristio sam procesor jer u toj konfiguraciji nisam uspio pokrenuti GPU ubrzanje na svojoj RX 5500 XT.</p>
+    <p>Probao sam razne SOTA modele preko API ključa sa OpenRoutera. Preko Dockera sam postavio Open WebUI, koji je služio kao grafičko sučelje kompatibilno s OpenAI API-jem za ovakve modele. Ove modele sam spojio i s terminalskim programom OpenCode, kao open source zamjenom za ChatGPT Codex i Claude Code, te ih nakratko probao s Hermes Agentom. Preko OpenCode-a sam probao i lokalne modele, ali zbog malog konteksta često su vraćali OutOfMemory greške jer su ga sav potrošili na tool calling i thinking. Primarno sam testirao Qwen 3.8 Max, DeepSeek V4 Flash, GLM 5.2 i MiniMax M3. Pokazali su solidno znanje u C++ programiranju i upravljanju Linux sistemom, ali nisu bili na razini SOTA closed source modela.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-server" aria-labelledby="n-server" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <article>
+    <h2 id="n-server">Kućni medijski server i *Arr stack</h2>
+    <p class="datum"><time datetime="2026-11-21">21. novembar 2026.</time></p>
+    <img src="slike/server.webp" width="1920" height="1080" loading="lazy" alt="Administratorska ploča mog Jellyfin servera">
+    <p>Napravio sam kućni medijski server koristeći Jellyfin server u Dockeru uz Radarr, Sonarr i ostale programe za organizaciju medijske biblioteke.</p>
+    <p>Jellyfin servis je pokrenut u Dockeru i spojen s Radarrom, Sonarrom, qBittorrentom i drugim programima. Na Android TV-u je korištena varijanta Jellyfin aplikacije s Jellyseerr integracijom. Nakon preuzimanja fajlovi se raspoređuju po svojim folderima, gdje ih Jellyfin očita i prikaže u TV aplikaciji.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-linux" aria-labelledby="n-linux" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <article>
+    <h2 id="n-linux">Prelazak na Linux okruženje</h2>
+    <p class="datum"><time datetime="2026-11-21">21. novembar 2026.</time></p>
+    <img src="slike/linux.webp" width="1920" height="1080" loading="lazy" alt="Moja Linux radna površina s widgetima za vrijeme, sat i opterećenje računara">
+    <p>Na glavnom računaru koristim CachyOS s Niri kompozitorom i iNiR shellom. Do ovog setupa sam došao isprobavanjem raznih Linux distribucija i radnih okruženja.</p>
+    <p>Skoro čitav život sam bio Windows korisnik, od prvog računara s Windowsom XP sve do Windowsa 11. Za Linux sam znao od osnovne škole, ali tada nisam dovoljno znao o računarima da ga probam. Prvo sam Linux pokretao u virtuelnoj mašini. Kada sam primijetio da mi je laptop, koji je došao s Windowsom 11, stvarno usporio, odlučio sam njega iskoristiti za testiranje.</p>
+    <p>Prvi Linux distro koji sam probao bio je Pop!_OS, na preporuku AI-a, Reddita i drugih PC foruma. Tu sam naišao na prvi problem, nedostatak drivera. Moja integrisana WiFi/Bluetooth kartica koristila je MediaTek proprietary drivere koji službeno nisu postojali za Linux. Nakon par pokušaja popravke kupio sam USB WiFi adapter podržan na Linuxu i prešao na Zorin OS, jer mi je Pop!_OS dosadio. Zorin je bio još bolje iskustvo, ali ni njega nisam dugo koristio.</p>
+    <p>Prema preporukama sam probao Fedoru uz KDE Plasma desktop okruženje. Koristio sam je par mjeseci, dok nisam na društvenim mrežama naišao na uređene Linux sisteme s gotovim temama, takozvane riceove. Bili su napravljeni za Hyprland, noviji compositor zasnovan na Wayland protokolu. Bio je dosta eksperimentalan, ali je lijepo izgledao i htio sam ga probati. Tada sam saznao za Arch Linux, distro koji dolazi skoro bez ikakvog uređenja i korisniku prepušta da sam uredi sistem. Instalirao sam Arch i probao ta Hyprland uređenja.</p>
+    <p>Taj sistem mi se najviše svidio, pa sam ga htio probati na glavnom, dosta jačem računaru. Odlučio sam se za dual boot, jer još nisam bio spreman potpuno preći na Linux. Na zaseban HDD instalirao sam Arch Linux s Hyprlandom i Caelestia Shellom. Sistem je bio dosta brži i produktivniji, ali i nestabilniji. Kada sam shvatio da se na Windows skoro više ne vraćam, prebacio sam Linux na SSD i počeo ga koristiti kao glavni sistem. Instalirao sam CachyOS, poboljšanu i ubrzanu verziju zasnovanu na Archu, prešao s Hyprlanda na stabilniji Niri i na njega instalirao iNiR shell koji koristim i danas.</p>
+    <p>Prelazak na Linux znatno je ubrzao moj napredak i znanje o računarima, sistemima i programiranju.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-android" aria-labelledby="n-android" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <article>
+    <h2 id="n-android">Testiranje Android Custom ROM-a</h2>
+    <img class="uspravna" src="slike/android.webp" width="720" height="1600" loading="lazy" alt="Ekran O uređaju na telefonu Redmi Note 10 Pro s ColorOS-om">
+    <p>Custom ROM je alternativna verzija Androida koja se može instalirati umjesto fabričkog sistema na podržanom telefonu.</p>
+    <p>Svakodnevno koristim Galaxy S23 Ultra, a Redmi Note 10 Pro mi služi samo za custom ROM-ove. Nakon otključavanja bootloadera na njemu sam isprobao PixelOS, crDroid i Evolution X kao zamjene za MIUI. Isprobao sam i postmarketOS. Bio je nestabilan, pa sam telefonom upravljao preko SSH-a.</p>
+    <p>Android ROM-ovi su mi omogućili da taj telefon nastavim koristiti s novijim sigurnosnim zakrpama nakon isteka službene podrške. Trenutno je na njemu ColorOS 16.1, port s OnePlus telefona, a ne crDroid.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-ctf" aria-labelledby="n-ctf" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <article>
+    <h2 id="n-ctf">CTF vježbe i Kali Linux</h2>
+    <img src="slike/ctf.webp" width="1920" height="1080" loading="lazy" alt="Kali Linux s Metasploitom u terminalu i Wiresharkom">
+    <p>CTF je sigurnosni izazov u kojem tražiš skriveni tekst zvan zastavica. Na platformama TryHackMe i pwn.college radio sam CTF zadatke da naučim osnove kibernetičke sigurnosti.</p>
+    <p>U Kali Linuxu i Parrot OS-u koristio sam Wireshark za analizu mrežnog prometa te Hashcat i John the Ripper za vježbe s hashiranim lozinkama. Hashcat provjerava odgovara li hash neke probne lozinke zadanom hashu.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-fakultet" aria-labelledby="n-fakultet" data-lenis-prevent>
+  <a class="zatvori" href="#">Zatvori</a>
+  <article>
+    <h2 id="n-fakultet">Fakultetski projekti</h2>
+    <img src="slike/fakultet.webp" width="702" height="504" loading="lazy" alt="Forma Autor u dizajnerskom prikazu MS Accessa">
+    <p>Za Uvod u vještačku inteligenciju radio sam na optimizaciji dostavnih ruta za distribuciju robe po BiH.</p>
+    <p>Za Baze podataka izradio sam biblioteku u MS Accessu koja vodi evidenciju knjiga, autora i posudbi. Na slici je njena forma za autore.</p>
+  </article>
+</dialog>
+
+<script src="skripta.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Petar Komšić</title>
+  <link rel="canonical" href="https://petarkomsic.github.io/Portfolio/en.html">
+  <link rel="alternate" hreflang="bs" href="https://petarkomsic.github.io/Portfolio/">
+  <link rel="alternate" hreflang="en" href="https://petarkomsic.github.io/Portfolio/en.html">
+  <meta name="description" content="Portfolio of Petar Komšić, a computer science student at the Faculty of Science in Sarajevo: local AI, a home server, Linux and cybersecurity.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://petarkomsic.github.io/Portfolio/en.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Petar Komšić">
+  <meta property="og:description" content="Computer science student in Sarajevo. Local AI, a home server, Linux and cybersecurity.">
+  <meta property="og:image" content="https://petarkomsic.github.io/Portfolio/slike/dijeljenje.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The name Petar Komšić written in pixels on a black background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%232323ff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23fff' d='M2 1h3v1H2zM2 2h1v5H2zM5 2h1v2H5zM3 4h2v1H3z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fontovi/linija.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="preskoci" href="#radovi">Skip to works</a>
+
+<header class="traka">
+  <a class="ime" href="#pocetna">Petar Komšić</a>
+  <a class="pilula" href="#kontakt" aria-label="Open to internships and student projects. Go to contact.">
+    <span class="klizi" aria-hidden="true"><span>Open to internships and student projects<i></i>Open to internships and student projects<i></i></span><span>Open to internships and student projects<i></i>Open to internships and student projects<i></i></span></span>
+  </a>
+  <div class="desno">
+    <a class="jezik" href="index.html" hreflang="bs" lang="bs" aria-label="Verzija na bosanskom">BS</a>
+    <a class="otvori-meni" href="#meni" aria-haspopup="dialog">Menu</a>
+  </div>
+</header>
+
+<div class="sine" aria-hidden="true">
+  <div class="sina"><span>//Works</span></div>
+  <div class="sina"><span>//Profile</span></div>
+  <div class="sina"><span>//What I do</span></div>
+  <div class="sina"><span>//Terminal</span></div>
+  <div class="sina"><span>//Routes</span></div>
+  <div class="sina plava"><span>//Contact</span></div>
+</div>
+
+<main>
+  <section class="staza" id="pocetna">
+    <div class="kamera">
+      <canvas class="roj" id="roj-ime" aria-hidden="true"></canvas>
+      <div class="kadar">
+        <div class="panel uvod">
+          <h1>Petar Komšić</h1>
+          <p class="ko">Second-year computer science student at the Faculty of Science in Sarajevo.</p>
+          <div class="dno">
+            <p class="zanima">I am most interested in cybersecurity and artificial intelligence.</p>
+            <a class="skrolaj" href="#radovi">Scroll <span aria-hidden="true">→</span></a>
+            <dl class="status">
+              <div><dt>Studies</dt><dd>Computer science</dd></div>
+              <div><dt>Home lab</dt><dd>online</dd></div>
+              <div><dt>Location</dt><dd>Sarajevo</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="panel naslovni"><h2>Selected works</h2></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lista" id="radovi" aria-label="Works">
+    <div class="filteri">
+      <div role="group" aria-label="Show works from an area">
+        <button type="button" data-oblast="sve" aria-pressed="true"><i class="krug"></i>All</button>
+        <button type="button" data-oblast="ai" aria-pressed="false"><i class="krug"></i>AI</button>
+        <button type="button" data-oblast="sistemi" aria-pressed="false"><i class="krug"></i>Systems</button>
+        <button type="button" data-oblast="sigurnost" aria-pressed="false"><i class="krug"></i>Security</button>
+        <button type="button" data-oblast="fakultet" aria-pressed="false"><i class="krug"></i>Faculty</button>
+      </div>
+      <div role="group" aria-label="List layout">
+        <button type="button" data-izgled="lista" aria-pressed="true">List</button>
+        <button type="button" data-izgled="mreza" aria-pressed="false">Grid</button>
+      </div>
+      <p class="skriveno" role="status"></p>
+    </div>
+    <ul>
+      <li data-oblast="ai"><a href="#rad-ai" data-slika="ai"><small>/001</small><b>Local AI experiments</b><span class="alati"><em>[/&gt; tools :]</em> <i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-server" data-slika="server"><small>/002</small><b>Home media server</b><span class="alati"><em>[/&gt; tools :]</em> <i>Docker</i> <i>Jellyfin</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-linux" data-slika="linux"><small>/003</small><b>Moving to Linux</b><span class="alati"><em>[/&gt; tools :]</em> <i>CachyOS</i> <i>Niri</i> <i>iNiR</i></span></a></li>
+      <li data-oblast="sistemi"><a href="#rad-android" data-slika="android"><small>/004</small><b>Android custom ROMs</b><span class="alati"><em>[/&gt; tools :]</em> <i>PixelOS</i> <i>postmarketOS</i></span></a></li>
+      <li data-oblast="sigurnost"><a href="#rad-ctf" data-slika="ctf"><small>/005</small><b>CTF practice and Kali Linux</b><span class="alati"><em>[/&gt; tools :]</em> <i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></span></a></li>
+      <li data-oblast="fakultet ai"><a href="#rad-fakultet" data-slika="fakultet"><small>/006</small><b>Faculty projects</b><span class="alati"><em>[/&gt; tools :]</em> <i>Python</i> <i>MS Access</i></span></a></li>
+    </ul>
+  </section>
+
+  <section class="staza" id="profil" aria-label="Profile">
+    <div class="kamera">
+      <canvas class="desktop" id="desktop" role="img" aria-label="My Linux desktop: stars in the background, and on the right the weather, a clock and computer load"></canvas>
+      <div class="kadar">
+        <div class="panel mjesto"><img src="slike/linux.webp" width="1920" height="1080" alt="My Linux desktop: stars in the background, and on the right the weather, a clock and computer load"></div>
+        <div class="panel bio">
+          <p>I am Petar Komšić. Alongside my studies I work on things I can try out on my own computer. I use Linux, I set up a home media server and I tested local AI models. Through CTF challenges I am learning the basics of computer security.</p>
+          <p>Through student projects or an internship I would like to gain more experience in security and AI, and see which of the two I want to focus on.</p>
+        </div>
+        <div class="panel put">
+          <h2>My path to CachyOS</h2>
+          <ol>
+            <li style="--v:66"><h3>Windows</h3><p>From my first computer with Windows XP all the way to Windows 11. I had known about Linux since primary school, but had not tried it.</p></li>
+            <li style="--v:54"><h3>Pop!_OS</h3><p>My first Linux, on a laptop. There was no driver for the WiFi card, so I bought a USB adapter.</p></li>
+            <li style="--v:60"><h3>Zorin OS</h3><p>An even better experience, but I did not use it for long either.</p></li>
+            <li style="--v:47"><h3>Fedora</h3><p>A few months with KDE Plasma, until I came across customised Hyprland systems.</p></li>
+            <li style="--v:53"><h3>Arch Linux</h3><p>It comes with almost nothing set up, so I put the system together myself. First on the laptop, then on my main computer.</p></li>
+            <li style="--v:40"><h3>CachyOS</h3><p>This is where I stayed. I replaced Hyprland with the more stable Niri compositor and the iNiR shell.</p></li>
+          </ol>
+          <canvas id="pingvin" width="16" height="17" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="oblasti" id="oblasti" aria-label="What I do">
+    <div class="ilustracija"><canvas id="scena" aria-hidden="true"></canvas></div>
+    <div class="tekstovi">
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//01</p>
+          <h2>Artificial intelligence</h2>
+          <p class="opis">On a computer with 8 GB of VRAM I tested local language models, OCR, face recognition and cloning my own voice. I used them mostly for C++ code, Linux and maths problems. When the context fills the memory, the model stops. I tried larger models through OpenRouter.</p>
+          <p class="alati"><i>LM Studio</i> <i>OpenRouter</i> <i>Open WebUI</i></p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//02</p>
+          <h2>Linux</h2>
+          <p class="opis">On my main computer I use CachyOS with the Niri compositor and the iNiR shell. I arrived at that setup by trying different distributions and desktop environments. Moving to Linux has greatly sped up my progress and my knowledge of computers, systems and programming.</p>
+          <p class="alati"><i>CachyOS</i> <i>Niri</i> <i>iNiR</i></p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//03</p>
+          <h2>Home lab</h2>
+          <p class="opis">I pick a film on the TV and services in Docker do the rest: Radarr and Sonarr find it, qBittorrent downloads it, and then they sort it into its folder. Jellyfin reads it and shows it in the app on the TV.</p>
+          <p class="alati"><i>Docker</i> <i>Jellyfin</i> <i>Radarr and Sonarr</i></p>
+        </div>
+      </article>
+      <article>
+        <div>
+          <p class="broj" aria-hidden="true">S//04</p>
+          <h2>Cybersecurity</h2>
+          <p class="opis">I am learning the basics through CTF challenges on TryHackMe and pwn.college. In them you look for a hidden piece of text called a flag. In Kali Linux and Parrot OS I used Wireshark to analyse network traffic, and Hashcat and John the Ripper for exercises with hashed passwords.</p>
+          <p class="alati"><i>Wireshark</i> <i>Hashcat</i> <i>John the Ripper</i></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="terminal" id="terminal" aria-labelledby="n-terminal">
+    <div class="drzac">
+      <div class="prozor">
+        <header><i class="krug puni"></i><i class="krug"></i><i class="krug"></i><h2 id="n-terminal">Terminal</h2></header>
+        <div class="ispis">
+          <div class="redovi" role="log"></div>
+          <form><label for="naredba">petar ~ &gt;</label><input id="naredba" type="text" aria-label="Command" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="60" placeholder="type help"></form>
+        </div>
+        <div class="prijedlozi" role="group" aria-label="Commands">
+          <button type="button">help</button>
+          <button type="button">whoami</button>
+          <button type="button">works</button>
+          <button type="button">path</button>
+          <button type="button">ctf</button>
+          <button type="button">contact</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="staza" id="zavrsna">
+    <div class="kamera">
+      <canvas class="roj" id="roj-kraj" role="img" aria-label="Map of Bosnia and Herzegovina with delivery routes from my project"></canvas>
+      <div class="kadar">
+        <div class="panel ruta">
+          <div>
+            <h2>Delivery routes across BiH</h2>
+            <p class="opis">A project for the course Introduction to Artificial Intelligence: how to split goods between vehicles and visit shops across Bosnia and Herzegovina. The map shows routes found by the program.</p>
+            <p class="alati"><i>Python</i></p>
+          </div>
+        </div>
+        <div class="panel kontakt" id="kontakt">
+          <h2>Say hi</h2>
+          <p class="poziv">Do you have a question about a project, or an idea for working together or an internship?</p>
+          <div class="veze">
+            <a class="dugme" id="github" href="https://github.com/PetarKomsic"><span>Open my GitHub</span></a>
+          </div>
+          <footer>
+            <p>Faculty of Science, Zmaja od Bosne 33–35, Sarajevo. <a href="https://www.openstreetmap.org/?mlat=43.85428&amp;mlon=18.39453#map=17/43.85428/18.39453">Open on the map</a></p>
+            <p>Petar Komšić, 2026.</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas class="mreza" aria-hidden="true"></canvas>
+<canvas class="prelaz" popover="manual" aria-hidden="true"></canvas>
+
+<dialog id="meni" class="meni" aria-label="Menu" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <nav>
+    <a href="#pocetna">Home</a>
+    <a href="#radovi">Works</a>
+    <a href="#profil">Profile</a>
+    <a href="#oblasti">What I do</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#kontakt">Contact</a>
+  </nav>
+</dialog>
+
+<dialog class="rad" id="rad-ai" aria-labelledby="n-ai" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <article>
+    <h2 id="n-ai">Local AI experiments and models through an API</h2>
+    <p class="datum"><time datetime="2026-11-21">21 November 2026</time></p>
+    <img src="slike/ai.webp" width="1920" height="1080" loading="lazy" alt="LM Studio with a local model answering the two jugs problem">
+    <p>On a computer with 8 GB of VRAM and 16 GB of RAM I tested local language models, OCR and face recognition. I also tried cloning my own voice. From a sample of 10 to 20 seconds I got a 5-second clip, which took about 5 minutes to generate on the processor.</p>
+    <p>I ran language models mostly in LM Studio. I tried Qwen models with 4B and 9B parameters, including the Instruct and Coder variants, as well as Llama 3 8B, Gemma and VibeThinker 3B. I mostly used the Q4_K_M and Q5_K_M quantisations with a context of 8–16K tokens. I also changed the temperature and the setting that limits repetition in the answer (repetition penalty).</p>
+    <p>Overall, the Qwen models did best in my tests, while VibeThinker 3B gave the best result on one logic problem. Gemma suited me better for general conversation. In one test Qwythos and Qwable kept repeating parts of the answer until they filled the context. I used them mostly for writing C++ code, managing a Linux system and solving maths problems for Analysis, Statistics, Numerical Methods and other courses. They were surprisingly good at C++ and Linux given the size of the models, the performance of the graphics card and the small context, and weakest at maths, which is expected for models of this size. I also tried a special variant, Qwen 2.5 Math, but its results were not good enough.</p>
+    <p>I also ran five or six edge AI models on my phone and laptop, that is, small models made to work on weaker hardware.</p>
+    <p>Separately I tried Qwen Image, OCR models and a face recognition model. The model recognised me in photos taken in different conditions. For voice cloning I used the processor, because in that configuration I could not get GPU acceleration to work on my RX 5500 XT.</p>
+    <p>I tried various SOTA models with an OpenRouter API key. With Docker I set up Open WebUI, which served as a graphical interface compatible with the OpenAI API for such models. I also connected these models to the terminal program OpenCode, as an open source replacement for ChatGPT Codex and Claude Code, and briefly tried them with Hermes Agent. I tried local models through OpenCode too, but because of the small context they often returned OutOfMemory errors, as they spent all of it on tool calling and thinking. I mainly tested Qwen 3.8 Max, DeepSeek V4 Flash, GLM 5.2 and MiniMax M3. They showed solid knowledge of C++ programming and of managing a Linux system, but were not at the level of SOTA closed source models.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-server" aria-labelledby="n-server" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <article>
+    <h2 id="n-server">Home media server and *Arr stack</h2>
+    <p class="datum"><time datetime="2026-11-21">21 November 2026</time></p>
+    <img src="slike/server.webp" width="1920" height="1080" loading="lazy" alt="The admin dashboard of my Jellyfin server">
+    <p>I built a home media server using a Jellyfin server in Docker, along with Radarr, Sonarr and other programs for organising a media library.</p>
+    <p>The Jellyfin service runs in Docker and is connected to Radarr, Sonarr, qBittorrent and other programs. On Android TV I used a variant of the Jellyfin app with Jellyseerr integration. After downloading, files are sorted into their folders, where Jellyfin reads them and shows them in the TV app.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-linux" aria-labelledby="n-linux" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <article>
+    <h2 id="n-linux">Moving to Linux</h2>
+    <p class="datum"><time datetime="2026-11-21">21 November 2026</time></p>
+    <img src="slike/linux.webp" width="1920" height="1080" loading="lazy" alt="My Linux desktop with widgets for the weather, the clock and computer load">
+    <p>On my main computer I use CachyOS with the Niri compositor and the iNiR shell. I arrived at this setup by trying different Linux distributions and desktop environments.</p>
+    <p>I was a Windows user almost my whole life, from my first computer with Windows XP all the way to Windows 11. I had known about Linux since primary school, but back then I did not know enough about computers to try it. At first I ran Linux in a virtual machine. When I noticed that my laptop, which came with Windows 11, had become really slow, I decided to use it for testing.</p>
+    <p>The first Linux distro I tried was Pop!_OS, recommended by AI, Reddit and other PC forums. There I ran into my first problem, a missing driver. My built-in WiFi/Bluetooth card used proprietary MediaTek drivers that did not officially exist for Linux. After a few attempts to fix it I bought a USB WiFi adapter supported on Linux and moved to Zorin OS, because I had grown bored of Pop!_OS. Zorin was an even better experience, but I did not use it for long either.</p>
+    <p>Following recommendations, I tried Fedora with the KDE Plasma desktop. I used it for a few months, until I came across customised Linux systems with ready-made themes on social media, so-called rices. They were made for Hyprland, a newer compositor based on the Wayland protocol. It was quite experimental, but it looked nice and I wanted to try it. That is when I learned about Arch Linux, a distro that comes with almost nothing set up and leaves the user to arrange the system. I installed Arch and tried those Hyprland setups.</p>
+    <p>I liked that system the most, so I wanted to try it on my main, much more powerful computer. I went with dual boot, because I was not yet ready to move to Linux completely. On a separate HDD I installed Arch Linux with Hyprland and Caelestia Shell. The system was much faster and more productive, but also less stable. When I realised I was hardly ever going back to Windows, I moved Linux to the SSD and started using it as my main system. I installed CachyOS, an improved and faster version based on Arch, moved from Hyprland to the more stable Niri and installed the iNiR shell on it, which I still use today.</p>
+    <p>Moving to Linux has greatly sped up my progress and my knowledge of computers, systems and programming.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-android" aria-labelledby="n-android" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <article>
+    <h2 id="n-android">Testing Android custom ROMs</h2>
+    <img class="uspravna" src="slike/android.webp" width="720" height="1600" loading="lazy" alt="The About device screen on a Redmi Note 10 Pro running ColorOS">
+    <p>A custom ROM is an alternative version of Android that can be installed on a supported phone in place of the factory system.</p>
+    <p>My everyday phone is a Galaxy S23 Ultra, and I keep a Redmi Note 10 Pro only for custom ROMs. After unlocking its bootloader I tried PixelOS, crDroid and Evolution X as replacements for MIUI. I also tried postmarketOS. It was unstable, so I controlled the phone over SSH.</p>
+    <p>Android ROMs let me keep using that phone with newer security patches after official support ended. It currently runs ColorOS 16.1, a port from OnePlus phones, not crDroid.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-ctf" aria-labelledby="n-ctf" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <article>
+    <h2 id="n-ctf">CTF practice and Kali Linux</h2>
+    <img src="slike/ctf.webp" width="1920" height="1080" loading="lazy" alt="Kali Linux with Metasploit in a terminal and Wireshark">
+    <p>A CTF is a security challenge in which you look for a hidden piece of text called a flag. I did CTF challenges on TryHackMe and pwn.college to learn the basics of cybersecurity.</p>
+    <p>In Kali Linux and Parrot OS I used Wireshark to analyse network traffic, and Hashcat and John the Ripper for exercises with hashed passwords. Hashcat checks whether the hash of a trial password matches the given hash.</p>
+  </article>
+</dialog>
+
+<dialog class="rad" id="rad-fakultet" aria-labelledby="n-fakultet" data-lenis-prevent>
+  <a class="zatvori" href="#">Close</a>
+  <article>
+    <h2 id="n-fakultet">Faculty projects</h2>
+    <img src="slike/fakultet.webp" width="702" height="504" loading="lazy" alt="The Author form in MS Access design view">
+    <p>For Introduction to Artificial Intelligence I worked on optimising delivery routes for distributing goods across Bosnia and Herzegovina.</p>
+    <p>For Databases I built a library in MS Access that keeps track of books, authors and loans. The picture shows its form for authors.</p>
+  </article>
+</dialog>
+
+<script src="skripta.js"></script>
+</body>
+</html>
