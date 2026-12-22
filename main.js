@@ -266,8 +266,10 @@ for (const a of $$('.lista a')) {
     if (a.classList.contains('ide') === otvori) return;
     a.classList.toggle('ide', otvori);
     vrpca.style.setProperty('--traje', vrpca.offsetWidth / 2 / 170 + 's');
-    const kraj = otvori ? 'inset(0)' : rub;
-    klizac.animate([{ clipPath: otvori ? rub : 'inset(0)' }, { clipPath: kraj }], { duration: kretanje.matches ? 240 : 1, easing: 'steps(6, end)' });
+    // Ako se traka još otvara ili zatvara, nastavi odakle je stala, da ne preskoči kad miš brzo pređe preko liste.
+    const kraj = otvori ? 'inset(0)' : rub, uToku = klizac.getAnimations(), od = uToku.length ? getComputedStyle(klizac).clipPath : otvori ? rub : 'inset(0)';
+    uToku.forEach(t => t.cancel());
+    klizac.animate([{ clipPath: od }, { clipPath: kraj }], { duration: kretanje.matches ? (otvori ? 160 : 120) : 1, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
     klizac.style.clipPath = kraj;
   };
   a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') a.postavi(true, zatvoreno(e)); });
