@@ -1,6 +1,6 @@
 // 404: pingvin je nula u broju, a signal se svako malo prekine. Piše i koja je adresa tražena.
 import { natpis, slucaj, stegni, AKCENT, SREDNJA, BIJELA } from './piksel.js';
-import { uskladiSlova } from './mjere.js';
+import { uskladiZrno } from './mjere.js';
 import { SIRINA, VISINA, crtajMaskiranog } from './maska.js';
 
 const $ = s => document.querySelector(s), platno = $('canvas'), c = platno.getContext('2d'), mirno = matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,7 +9,7 @@ const s = sloj.getContext('2d'); let cetiri = null, veseo = false;
 
 function izmjeri() {
   const D = devicePixelRatio || 1, v = Math.max(1, Math.floor(Math.min(innerWidth * .92 / W, innerHeight * .46 / H) * D)) / D;
-  platno.style.width = W * v + 'px'; platno.style.height = H * v + 'px'; uskladiSlova();
+  platno.style.width = W * v + 'px'; platno.style.height = H * v + 'px'; uskladiZrno();
 }
 function crtaj(sad) {
   s.clearRect(0, 0, W, H); s.fillStyle = BIJELA;

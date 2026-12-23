@@ -1,8 +1,7 @@
 """Pravi pikselne fontove "Tekst", "Naslov" i "Natpis" od fonta Inter Tight (OFL).
 
 Svako slovo se rasterizuje na malu mrežu, pa se od upaljenih ćelija složi obris.
-Broj u imenu je broj ćelija po em. Font je oštar samo kad je ćelija cijeli broj piksela ekrana,
-pa mjere.js za svaku veličinu i uvećanje stranice izabere mrežu koja se najbolje uklapa.
+Broj u imenu je broj ćelija po em. Font je oštar samo kad je ćelija cijeli broj piksela ekrana, pa se koristi samo za platno.
 Tekst ima liniju od jedne ćelije, Naslov od dvije, a Natpis je za velike riječi koje se crtaju na platnu.
 
 Pokretanje (izvor je InterTight[wght].ttf s Google Fontsa):
@@ -114,6 +113,6 @@ def napravi(ime, datoteka, ppem, debljina, samo=None):
     print(datoteka, len(mapa), 'znakova,', len(par), 'parova,', (OVDJE / datoteka).stat().st_size, 'B')
 
 
-for ppem in (22, 27, 33): napravi(f'Tekst {ppem}', f'tekst-{ppem}.woff2', ppem, 200)
-for ppem, debljina in ((33, 380), (40, 310), (44, 300)): napravi(f'Naslov {ppem}', f'naslov-{ppem}.woff2', ppem, debljina)
+napravi('Tekst 22', 'tekst-22.woff2', 22, 200)
+napravi('Naslov 44', 'naslov-44.woff2', 44, 300)
 napravi('Natpis', 'natpis.woff2', 44, 170, set('ABCDEFGHIJKLMNOPQRSTUVWXYZČĆŠŽĐ '))

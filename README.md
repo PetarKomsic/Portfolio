@@ -18,4 +18,4 @@ npm install
 npm run build
 ```
 
-Pikselni fontovi su napravljeni od fonta Inter Tight (`fontovi/napravi-font.py`). Inter Tight i Redaction su pod OFL licencom, a licence su u folderu `fontovi`. Lenis je pod MIT licencom (`LICENCA-lenis.txt`).
+Tekst je u fontu Inter Tight, a pikselni fontovi su napravljeni od njega (`fontovi/napravi-font.py`). Inter Tight i Redaction su pod OFL licencom, a licence su u folderu `fontovi`. Lenis je pod MIT licencom (`LICENCA-lenis.txt`).

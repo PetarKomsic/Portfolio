@@ -1,6 +1,6 @@
 import Lenis from 'lenis';
 import { Roj, natpis, smjesti, celije, stegni, lerp, meko, slucaj, AKCENT, TINTA, BIJELA, SIVA } from './piksel.js';
-import { uskladiSlova, poravnaj, cijelo, gustina } from './mjere.js';
+import { uskladiZrno, poravnaj, cijelo, gustina } from './mjere.js';
 import { crtajIkonu, crtajPingvina } from './scene.js';
 import { UZ_RAD, crtajSlicicu } from './slicice.js';
 import { pokreniTerminal } from './terminal.js';
@@ -94,7 +94,7 @@ function vrhovi() {
 
 function izmjeri() {
   tok = kretanje.matches; korijen.classList.toggle('tok', tok);
-  uskladiSlova(); ocisti();
+  uskladiZrno(); ocisti();
   const stil = getComputedStyle(korijen), kamera = pocetna.querySelector('.kamera');
   for (const s of [pocetna, profil, zavrsna]) { s.style.height = ''; kadar(s).style.transform = ''; }
   oblasti.style.transform = '';
@@ -384,7 +384,7 @@ async function ucitaj() {
   const saUvodom = kretanje.matches && scrollY < 40 && !location.hash;
   if (saUvodom) { korijen.classList.add('ucitava'); lenis.stop(); }
   // Slova se moraju učitati prije crtanja, a bez njih se nastavlja s rezervnim fontom.
-  await Promise.allSettled([...[22, 27, 33].map(n => [`"Tekst ${n}"`, 'KOMŠIĆ']), ...[33, 40, 44].map(n => [`"Naslov ${n}"`, 'KOMŠIĆ']), ['Natpis', 'KOMŠIĆ'], ['Red', 'KOMŠIĆ'], ['Red', 'KOMI']].map(([f, t]) => document.fonts.load(`40px ${f}`, t)));
+  await Promise.allSettled([['"Inter Tight"', 'KOMŠIĆ'], ['"Inter Tight"', 'KOMI'], ['"Tekst 22"', 'KOMŠIĆ'], ['Natpis', 'KOMŠIĆ'], ['Red', 'KOMŠIĆ'], ['Red', 'KOMI']].map(([f, t]) => document.fonts.load(`40px ${f}`, t)));
   izmjeri(); petlja(performance.now()); pokreniTerminal(mirno.matches);
   const mrezaVel = () => { mreza.width = Math.ceil(innerWidth / 48); mreza.height = Math.ceil(innerHeight / (innerWidth / mreza.width)); }; mrezaVel();
 

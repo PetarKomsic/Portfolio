@@ -1,6 +1,6 @@
 // Ikone uz oblasti: svaka je funkcija koja za vrijeme u milisekundama crta u plohu 100 x 100 i sama se vrti u krug.
 // Ćelija je pola jedinice, pa je crtež stvarno u 200 x 200.
-import { celije, stegni, lerp, meko, slucaj, AKCENT, BIJELA, SIVA, CRNA } from './piksel.js';
+import { stegni, lerp, meko, slucaj, AKCENT, BIJELA, SIVA, CRNA } from './piksel.js';
 
 const N = 100;
 export const P = .5, naMrezu = v => Math.round(v / P) * P;
@@ -115,25 +115,39 @@ function katanac(c, sad) {
 }
 
 const IKONE = [mreza, terminal, ormar, katanac];
-const slika = (i, sad) => celije(N / P, N / P, c => { c.scale(1 / P, 1 / P); IKONE[i](c, sad); });
 
-// q: koliko je blokova teksta prošlo. Skrol samo izabere ikonu, a prelaz se odigra do kraja sam, pa ne može ostati napola rasut.
+// Prelaz između dvije ikone: a i b crtaju staru i novu ikonu, a m je 0 do 1.
+// Kiša slova: iznad repa je već nova ikona, a ispod čela još stara. Mjere su u pikselima ekrana, da slova ostanu oštra.
+const KISA = ['#c2e2ff', '#4aa8ff', '#1f5a99'], ZNAKOVI = '0123456789<>/\\#%&$*+=AEKMNRTXZ', REP = 11;
+function matrix(x, a, b, m, sad) {
+  const V = x.canvas.width, u = Math.max(1, Math.round(V / 600)), sir = 15 * u, vis = 24 * u, redova = Math.ceil(V / vis), kolona = Math.ceil(V / sir);
+  const cela = Array.from({ length: kolona }, (_, k) => Math.floor(stegni((m - slucaj(k + 5) * .4) / .6) * (redova + REP + 1)));
+  const isjeci = (crtaj, dio) => { const t = x.getTransform(); x.save(); x.resetTransform(); x.beginPath(); cela.forEach(dio); x.clip(); x.setTransform(t); crtaj(); x.restore(); };
+  isjeci(b, (y, k) => x.rect(k * sir, 0, sir, Math.max(0, y - REP) * vis));
+  isjeci(a, (y, k) => x.rect(k * sir, y * vis, sir, Math.max(0, V - y * vis)));
+  x.save(); x.resetTransform(); x.textAlign = 'center'; x.font = `${22 * u}px "Tekst 22"`;
+  const tik = Math.floor(sad / 70);
+  cela.forEach((y, k) => {
+    for (let j = Math.max(0, y - REP); j < Math.min(redova, y); j++) {
+      const dalje = y - 1 - j, z = ZNAKOVI[Math.floor(slucaj(k * 31 + j * 7 + (dalje < 2 ? tik : 0)) * ZNAKOVI.length)], zx = Math.round((k + .5) * sir), zy = j * vis + 20 * u;
+      x.fillStyle = dalje ? KISA[dalje < 4 ? 0 : dalje < 8 ? 1 : 2] : BIJELA;
+      x.fillText(z, zx, zy); x.fillText(z, zx + u, zy); // dvaput, da linija bude deblja
+    }
+  });
+  x.restore();
+}
+
+// q: koliko je blokova teksta prošlo. Skrol samo izabere ikonu, a prelaz se odigra do kraja sam, pa ne može ostati napola.
 let pol = 0, prije = -1e4;
 export function crtajIkonu(platno, q, sad) {
   const x = platno.getContext('2d'), v = platno.width / N * P, zadnja = IKONE.length - 1;
   const cilj = stegni(Math.floor(q + .45), 0, zadnja), dt = sad - prije; prije = sad;
   if (dt > 300) pol = cilj; else if (Math.abs(cilj - pol) > 1) pol = cilj - Math.sign(cilj - pol);
-  pol = cilj > pol ? Math.min(cilj, pol + dt / 750) : Math.max(cilj, pol - dt / 750);
+  const pomak = Math.min(dt, 50) / 1300; pol = cilj > pol ? Math.min(cilj, pol + pomak) : Math.max(cilj, pol - pomak);
   const i = Math.floor(pol), m = pol - i;
-  const kv = (a, b, boja) => { x.fillStyle = boja; x.fillRect(Math.round(a) * v, Math.round(b) * v, v, v); };
-  x.clearRect(0, 0, platno.width, platno.height);
-  if (!m) { x.save(); x.scale(v / P, v / P); IKONE[i](x, sad); x.restore(); return; }
-  const A = slika(i, sad), B = slika(i + 1, sad), n = Math.max(A.length, B.length);
-  for (let k = 0; k < n; k++) {
-    const a = A[Math.floor(k * A.length / n)], b = B[Math.floor(k * B.length / n)];
-    const e = meko(stegni((m - slucaj(k) * .5) / .5)), s = Math.sin(Math.PI * e);
-    kv(lerp(a.x, b.x, e) + (slucaj(k + 77) - .5) * 120 * s, lerp(a.y, b.y, e) + (slucaj(k + 7) - .5) * 120 * s, e <= 0 ? a.boja : e >= 1 ? b.boja : AKCENT);
-  }
+  x.clearRect(0, 0, platno.width, platno.height); x.save(); x.scale(v / P, v / P);
+  if (m) matrix(x, () => IKONE[i](x, sad), () => IKONE[i + 1](x, sad), m, sad); else IKONE[i](x, sad);
+  x.restore();
 }
 
 export const STOJI = [
